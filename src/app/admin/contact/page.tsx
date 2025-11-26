@@ -1,5 +1,7 @@
 "use client"
 import { useState, useEffect } from "react"
+import type React from "react"
+
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -68,7 +70,7 @@ import { Separator } from "@/components/ui/separator"
 interface ContactReply {
   id: number
   contact_id: number
-  sender_type: 'customer' | 'admin'
+  sender_type: "customer" | "admin"
   sender_name: string
   sender_email: string
   message: string
@@ -123,8 +125,8 @@ export default function AdminContact() {
   const [selectedContact, setSelectedContact] = useState<Contact | null>(null)
   const [replyDialogOpen, setReplyDialogOpen] = useState(false)
   const [replyMessage, setReplyMessage] = useState("")
-  const [senderName, setSenderName] = useState("IZAKAYA TORI ICHIZU Support")
-  const [senderEmail, setSenderEmail] = useState(process.env.NEXT_PUBLIC_SMTP_FROM || "support@izakaya.com")
+  const [senderName, setSenderName] = useState("IPPONYARI ADMIN Support")
+  const [senderEmail, setSenderEmail] = useState(process.env.NEXT_PUBLIC_SMTP_FROM || "support@ipponyari.com")
   const [selectedTemplate, setSelectedTemplate] = useState("")
   const [isSending, setIsSending] = useState(false)
   const [deletingId, setDeletingId] = useState<number | null>(null)
@@ -184,7 +186,7 @@ export default function AdminContact() {
     try {
       const response = await fetch(`${API_URL}/api/contacts/${id}`)
       if (!response.ok) throw new Error("Failed to fetch contact details")
-      
+
       const data = await response.json()
       return data.data
     } catch (error) {
@@ -299,7 +301,7 @@ export default function AdminContact() {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
-          "Accept": "application/json",
+          Accept: "application/json",
         },
       })
 
@@ -320,7 +322,7 @@ export default function AdminContact() {
           description: "Inquiry deleted successfully",
         })
         // Remove from local state immediately for better UX
-        setContacts(prevContacts => prevContacts.filter(c => c.id !== id))
+        setContacts((prevContacts) => prevContacts.filter((c) => c.id !== id))
       } else {
         throw new Error(data.message || "Failed to delete")
       }
@@ -404,15 +406,15 @@ export default function AdminContact() {
           {row.original.reply_count > 0 ? (
             <Sheet>
               <SheetTrigger asChild>
-                <Badge 
-                  variant="secondary" 
+                <Badge
+                  variant="secondary"
                   className="bg-green-100 text-green-800 cursor-pointer hover:bg-green-200 transition-colors"
                   onClick={async () => {
                     const fullContact = await fetchContactDetails(row.original.id)
                     setSelectedContact(fullContact || row.original)
                   }}
                 >
-                  {row.original.reply_count} {row.original.reply_count === 1 ? 'reply' : 'replies'}
+                  {row.original.reply_count} {row.original.reply_count === 1 ? "reply" : "replies"}
                 </Badge>
               </SheetTrigger>
               <SheetContent className="w-full sm:max-w-3xl overflow-y-auto">
@@ -463,22 +465,20 @@ export default function AdminContact() {
                                   <div
                                     key={reply.id}
                                     className={`p-4 rounded-lg shadow-sm ${
-                                      reply.sender_type === 'customer'
-                                        ? 'bg-blue-50 border-l-4 border-blue-500'
-                                        : 'bg-green-50 border-l-4 border-green-500'
+                                      reply.sender_type === "customer"
+                                        ? "bg-blue-50 border-l-4 border-blue-500"
+                                        : "bg-green-50 border-l-4 border-green-500"
                                     }`}
                                   >
                                     <div className="flex items-center justify-between mb-2">
                                       <div className="flex items-center gap-2">
                                         <Badge
-                                          variant={reply.sender_type === 'customer' ? 'default' : 'secondary'}
+                                          variant={reply.sender_type === "customer" ? "default" : "secondary"}
                                           className={
-                                            reply.sender_type === 'customer'
-                                              ? 'bg-blue-600'
-                                              : 'bg-green-600 text-white'
+                                            reply.sender_type === "customer" ? "bg-blue-600" : "bg-green-600 text-white"
                                           }
                                         >
-                                          {reply.sender_type === 'customer' ? 'Customer' : 'Admin'}
+                                          {reply.sender_type === "customer" ? "Customer" : "Admin"}
                                         </Badge>
                                         <span className="font-semibold text-sm">{reply.sender_name}</span>
                                       </div>
@@ -487,7 +487,9 @@ export default function AdminContact() {
                                         {formatDate(reply.sent_at)}
                                       </div>
                                     </div>
-                                    <p className="text-sm whitespace-pre-wrap text-gray-700 leading-relaxed">{reply.message}</p>
+                                    <p className="text-sm whitespace-pre-wrap text-gray-700 leading-relaxed">
+                                      {reply.message}
+                                    </p>
                                   </div>
                                 ))
                               ) : (
@@ -623,10 +625,14 @@ export default function AdminContact() {
                                 {selectedContact.reply_count > 0 ? (
                                   <Badge className="bg-green-100 text-green-800 border-green-200">
                                     <Reply className="w-3 h-3 mr-1" />
-                                    {selectedContact.reply_count} {selectedContact.reply_count === 1 ? 'Reply' : 'Replies'}
+                                    {selectedContact.reply_count}{" "}
+                                    {selectedContact.reply_count === 1 ? "Reply" : "Replies"}
                                   </Badge>
                                 ) : (
-                                  <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 border-yellow-200">
+                                  <Badge
+                                    variant="secondary"
+                                    className="bg-yellow-100 text-yellow-800 border-yellow-200"
+                                  >
                                     Pending Reply
                                   </Badge>
                                 )}
@@ -651,22 +657,20 @@ export default function AdminContact() {
                                   <div
                                     key={reply.id}
                                     className={`p-4 rounded-lg shadow-sm ${
-                                      reply.sender_type === 'customer'
-                                        ? 'bg-blue-50 border-l-4 border-blue-500'
-                                        : 'bg-green-50 border-l-4 border-green-500'
+                                      reply.sender_type === "customer"
+                                        ? "bg-blue-50 border-l-4 border-blue-500"
+                                        : "bg-green-50 border-l-4 border-green-500"
                                     }`}
                                   >
                                     <div className="flex items-center justify-between mb-2">
                                       <div className="flex items-center gap-2">
                                         <Badge
-                                          variant={reply.sender_type === 'customer' ? 'default' : 'secondary'}
+                                          variant={reply.sender_type === "customer" ? "default" : "secondary"}
                                           className={
-                                            reply.sender_type === 'customer'
-                                              ? 'bg-blue-600'
-                                              : 'bg-green-600 text-white'
+                                            reply.sender_type === "customer" ? "bg-blue-600" : "bg-green-600 text-white"
                                           }
                                         >
-                                          {reply.sender_type === 'customer' ? 'Customer' : 'Admin'}
+                                          {reply.sender_type === "customer" ? "Customer" : "Admin"}
                                         </Badge>
                                         <span className="font-semibold text-sm">{reply.sender_name}</span>
                                       </div>
@@ -675,7 +679,9 @@ export default function AdminContact() {
                                         {formatDate(reply.sent_at)}
                                       </div>
                                     </div>
-                                    <p className="text-sm whitespace-pre-wrap text-gray-700 leading-relaxed">{reply.message}</p>
+                                    <p className="text-sm whitespace-pre-wrap text-gray-700 leading-relaxed">
+                                      {reply.message}
+                                    </p>
                                   </div>
                                 ))
                               ) : (
@@ -718,7 +724,10 @@ export default function AdminContact() {
                 <DropdownMenuSeparator />
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
-                    <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="cursor-pointer text-red-600 focus:text-red-600">
+                    <DropdownMenuItem
+                      onSelect={(e) => e.preventDefault()}
+                      className="cursor-pointer text-red-600 focus:text-red-600"
+                    >
                       <Trash2 className="mr-2 h-4 w-4" />
                       Delete Inquiry
                     </DropdownMenuItem>
@@ -786,19 +795,19 @@ export default function AdminContact() {
   }, [itemsPerPage, globalFilter])
 
   const handleItemsPerPageChange = (value: string) => {
-    setItemsPerPage(value === "all" ? -1 : parseInt(value))
+    setItemsPerPage(value === "all" ? -1 : Number.parseInt(value))
   }
 
   if (loading) {
     return (
       <SidebarProvider defaultOpen={!isMobile}>
-        <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+        <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
           <AppSidebar />
-          <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
+          <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
             <div className="flex items-center justify-center min-h-screen w-full">
               <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-6 py-4 rounded-xl shadow-lg">
-                <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
-                <span className="text-gray-700 font-medium">Loading inquiries...</span>
+                <Loader2 className="h-6 w-6 animate-spin text-[#dc143c]" />
+                <span className="text-gray-700 font-medium">Loading contacts...</span>
               </div>
             </div>
           </div>
@@ -809,196 +818,191 @@ export default function AdminContact() {
 
   return (
     <SidebarProvider defaultOpen={!isMobile}>
-      <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+      <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
         <AppSidebar />
-        <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
+        <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
           {isMobile && (
             <div className="sticky top-0 z-50 flex h-12 items-center gap-2 border-b bg-white/90 backdrop-blur-sm px-4 md:hidden shadow-sm">
               <SidebarTrigger className="-ml-1" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+              <span className="text-sm font-semibold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
                 Contact Inquiries
               </span>
             </div>
           )}
           <main className="flex-1 overflow-auto p-3 sm:p-4 md:p-6">
-            <div className="max-w-full space-y-4 sm:space-y-6">
-              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100">
-                  <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                    Contact Inquiries Management
-                  </h1>
-                  <p className="text-sm sm:text-base text-gray-600 mt-1">Manage customer inquiries with conversation history</p>
-                </div>
-                <div className="flex items-center gap-4 bg-white/70 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-orange-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Mail className="w-5 h-5 text-orange-500" />
-                    <span className="text-gray-600 font-medium">Total Inquiries:</span>
-                    <span className="font-bold text-orange-600 text-lg">{contacts.length}</span>
+            <div className="w-full space-y-4 sm:space-y-6">
+              <div className="justify-between space-y-4">
+                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-red-100 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
+                  <div className="space-y-1">
+                    <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
+                      Contact Inquiries
+                    </h1>
+                    <p className="text-sm sm:text-base text-gray-600 mt-1">Manage customer inquiries and messages</p>
                   </div>
                 </div>
-              </div>
 
-              <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-orange-100 overflow-hidden p-0">
-                <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white">
-                  <div className="flex flex-col gap-4 p-4">
-                    <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-                      <div className="relative flex-1 max-w-sm">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" />
-                        <Input
-                          placeholder="Search inquiries..."
-                          value={globalFilter || ""}
-                          onChange={(event) => setGlobalFilter(event.target.value)}
-                          className="pl-9 pr-3 py-2 w-full bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:bg-white/30 focus:border-white/50 transition-all duration-200"
-                        />
-                      </div>
+                <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-red-100 overflow-hidden p-0">
+                  <div className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white">
+                    <div className="flex flex-col gap-4 p-4">
+                      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                        <div className="relative flex-1 max-w-sm">
+                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" />
+                          <Input
+                            placeholder="Search inquiries..."
+                            value={globalFilter || ""}
+                            onChange={(event) => setGlobalFilter(event.target.value)}
+                            className="pl-9 pr-3 py-2 w-full bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:bg-white/30 focus:border-white/50 transition-all duration-200"
+                          />
+                        </div>
 
-                      <Button
-                        size="sm"
-                        onClick={fetchContacts}
-                        className="shrink-0 bg-white text-orange-600 hover:bg-orange-50 hover:text-orange-700 font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
-                      >
-                        <Loader2 className="mr-2 h-4 w-4" />
-                        Refresh
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-                <CardContent className="p-0 bg-white">
-                  <div className="p-6 pt-4">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
-                      <div className="text-sm text-gray-600 font-medium">
-                        Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} inquiries
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor="items-per-page" className="text-sm text-gray-600 whitespace-nowrap">
-                          Items per page:
-                        </Label>
-                        <Select
-                          value={itemsPerPage === -1 ? "all" : itemsPerPage.toString()}
-                          onValueChange={handleItemsPerPageChange}
+                        <Button
+                          size="sm"
+                          onClick={fetchContacts}
+                          className="shrink-0 bg-white text-red-700 hover:bg-red-50 hover:text-red-800 font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
                         >
-                          <SelectTrigger
-                            id="items-per-page"
-                            className="w-[100px] border-orange-200 focus:border-orange-400 focus:ring-orange-400"
-                          >
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="10">10</SelectItem>
-                            <SelectItem value="25">25</SelectItem>
-                            <SelectItem value="50">50</SelectItem>
-                            <SelectItem value="100">100</SelectItem>
-                            <SelectItem value="all">All</SelectItem>
-                          </SelectContent>
-                        </Select>
+                          <Loader2 className="mr-2 h-4 w-4" />
+                          Refresh
+                        </Button>
                       </div>
-                    </div>
-                    <div className="w-full">
-                      <div className="rounded-lg border border-orange-200 overflow-hidden shadow-lg">
-                        <div className="overflow-x-auto">
-                          <table className="w-full min-w-[600px]">
-                            <thead className="bg-gradient-to-r from-orange-100 to-red-100">
-                              <tr className="border-b border-orange-200">
-                                {table.getHeaderGroups().map((headerGroup) =>
-                                  headerGroup.headers.map((header) => (
-                                    <th
-                                      key={header.id}
-                                      className="text-left p-3 sm:p-4 text-sm font-semibold text-gray-700 tracking-wide"
-                                    >
-                                      {header.isPlaceholder ? null : (
-                                        <div className="flex items-center gap-2">
-                                          {typeof header.column.columnDef.header === "function"
-                                            ? header.column.columnDef.header(header.getContext())
-                                            : header.column.columnDef.header}
-                                        </div>
-                                      )}
-                                    </th>
-                                  ))
-                                )}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {paginatedRows.map((row, index) => (
-                                <tr
-                                  key={row.id}
-                                  className={`border-b border-orange-100 hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50 transition-all duration-200 ${
-                                    index % 2 === 0 ? "bg-white" : "bg-orange-25"
-                                  }`}
-                                >
-                                  {row.getVisibleCells().map((cell) => (
-                                    <td key={cell.id} className="p-3 sm:p-4 text-sm">
-                                      {typeof cell.column.columnDef.cell === "function"
-                                        ? cell.column.columnDef.cell(cell.getContext())
-                                        : (cell.getValue() as React.ReactNode)}
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                      {table.getRowModel().rows.length === 0 && (
-                        <div className="text-center py-12 text-gray-500 bg-white rounded-lg border border-orange-200 mt-4">
-                          <div className="bg-gradient-to-r from-orange-100 to-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <Mail className="w-8 h-8 text-orange-500" />
-                          </div>
-                          <p className="text-lg font-medium text-gray-700">No inquiries found</p>
-                          {globalFilter && (
-                            <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms</p>
-                          )}
-                        </div>
-                      )}
-
-                      {totalPages > 1 && (
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-4 border-t border-orange-200">
-                          <div className="text-sm text-gray-600">
-                            Page {currentPage} of {totalPages}
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage(1)}
-                              disabled={currentPage === 1}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              First
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
-                              disabled={currentPage === 1}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Previous
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
-                              disabled={currentPage === totalPages}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Next
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage(totalPages)}
-                              disabled={currentPage === totalPages}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Last
-                            </Button>
-                          </div>
-                        </div>
-                      )}
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                  <CardContent className="p-0 bg-white">
+                    <div className="p-6 pt-4">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
+                        <div className="text-sm text-gray-600 font-medium">
+                          Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} inquiries
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Label htmlFor="items-per-page" className="text-sm text-gray-600 whitespace-nowrap">
+                            Items per page:
+                          </Label>
+                          <Select
+                            value={itemsPerPage === -1 ? "all" : itemsPerPage.toString()}
+                            onValueChange={handleItemsPerPageChange}
+                          >
+                            <SelectTrigger
+                              id="items-per-page"
+                              className="w-[100px] border-red-200 focus:border-red-400 focus:ring-red-400"
+                            >
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="10">10</SelectItem>
+                              <SelectItem value="25">25</SelectItem>
+                              <SelectItem value="50">50</SelectItem>
+                              <SelectItem value="100">100</SelectItem>
+                              <SelectItem value="all">All</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      <div className="w-full">
+                        <div className="rounded-lg border border-red-200 overflow-hidden shadow-lg">
+                          <div className="overflow-x-auto">
+                            <table className="w-full min-w-[600px]">
+                              <thead className="bg-gradient-to-r from-red-100 to-rose-100">
+                                <tr className="border-b border-red-200">
+                                  {table.getHeaderGroups().map((headerGroup) =>
+                                    headerGroup.headers.map((header) => (
+                                      <th
+                                        key={header.id}
+                                        className="text-left p-3 sm:p-4 text-sm font-semibold text-gray-700 tracking-wide"
+                                      >
+                                        {header.isPlaceholder ? null : (
+                                          <div className="flex items-center gap-2">
+                                            {typeof header.column.columnDef.header === "function"
+                                              ? header.column.columnDef.header(header.getContext())
+                                              : header.column.columnDef.header}
+                                          </div>
+                                        )}
+                                      </th>
+                                    )),
+                                  )}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {paginatedRows.map((row, index) => (
+                                  <tr
+                                    key={row.id}
+                                    className={`border-b border-red-200 hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50 transition-all duration-200 ${
+                                      index % 2 === 0 ? "bg-white" : "bg-red-25"
+                                    }`}
+                                  >
+                                    {row.getVisibleCells().map((cell) => (
+                                      <td key={cell.id} className="p-3 sm:p-4 text-sm">
+                                        {typeof cell.column.columnDef.cell === "function"
+                                          ? cell.column.columnDef.cell(cell.getContext())
+                                          : (cell.getValue() as React.ReactNode)}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        {table.getRowModel().rows.length === 0 && (
+                          <div className="text-center py-12 text-gray-500 bg-white rounded-lg border border-red-200 mt-4">
+                            <div className="bg-gradient-to-r from-red-100 to-rose-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                              <Mail className="w-8 h-8 text-red-500" />
+                            </div>
+                            <p className="text-lg font-medium text-gray-700">No inquiries found</p>
+                            {globalFilter && (
+                              <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms</p>
+                            )}
+                          </div>
+                        )}
+
+                        {totalPages > 1 && (
+                          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-4 border-t border-red-200">
+                            <div className="text-sm text-gray-600">
+                              Page {currentPage} of {totalPages}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(1)}
+                                disabled={currentPage === 1}
+                                className="border-red-300 text-red-600 hover:bg-red-50 disabled:opacity-50"
+                              >
+                                First
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                                disabled={currentPage === 1}
+                                className="border-red-300 text-red-600 hover:bg-red-50 disabled:opacity-50"
+                              >
+                                Previous
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                                disabled={currentPage === totalPages}
+                                className="border-red-300 text-red-600 hover:bg-red-50 disabled:opacity-50"
+                              >
+                                Next
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(totalPages)}
+                                disabled={currentPage === totalPages}
+                                className="border-red-300 text-red-600 hover:bg-red-50 disabled:opacity-50"
+                              >
+                                Last
+                              </Button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </main>
         </div>
@@ -1008,7 +1012,7 @@ export default function AdminContact() {
       <Dialog open={replyDialogOpen} onOpenChange={setReplyDialogOpen}>
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+            <DialogTitle className="text-xl font-bold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
               Reply to {selectedContact?.name}
             </DialogTitle>
             <DialogDescription>Send a reply and view conversation history</DialogDescription>
@@ -1031,19 +1035,19 @@ export default function AdminContact() {
                           <div
                             key={reply.id}
                             className={`p-3 rounded-lg text-sm shadow-sm ${
-                              reply.sender_type === 'customer'
-                                ? 'bg-blue-50 border-l-4 border-blue-500'
-                                : 'bg-green-50 border-l-4 border-green-500'
+                              reply.sender_type === "customer"
+                                ? "bg-blue-50 border-l-4 border-blue-500"
+                                : "bg-green-50 border-l-4 border-green-500"
                             }`}
                           >
                             <div className="flex items-center justify-between mb-1">
                               <Badge
-                                variant={reply.sender_type === 'customer' ? 'default' : 'secondary'}
+                                variant={reply.sender_type === "customer" ? "default" : "secondary"}
                                 className={`text-xs ${
-                                  reply.sender_type === 'customer' ? 'bg-blue-600' : 'bg-green-600 text-white'
+                                  reply.sender_type === "customer" ? "bg-blue-600" : "bg-green-600 text-white"
                                 }`}
                               >
-                                {reply.sender_type === 'customer' ? 'Customer' : 'Admin'}
+                                {reply.sender_type === "customer" ? "Customer" : "Admin"}
                               </Badge>
                               <span className="text-xs text-gray-500">{formatDate(reply.sent_at)}</span>
                             </div>
@@ -1058,15 +1062,15 @@ export default function AdminContact() {
 
               <div>
                 <Label className="text-sm font-semibold text-gray-700 mb-2 block">Quick Templates:</Label>
-                <div className="grid grid-cols-1 gap-2 max-h-48 overflow-y-auto border border-orange-200 rounded-lg p-2 bg-gray-50">
+                <div className="grid grid-cols-1 gap-2 max-h-48 overflow-y-auto border border-red-200 rounded-lg p-2 bg-gray-50">
                   {REPLY_TEMPLATES.map((template, idx) => (
                     <Button
                       key={idx}
                       variant={selectedTemplate === template.title ? "default" : "outline"}
                       className={`justify-start text-left h-auto py-2 px-3 ${
                         selectedTemplate === template.title
-                          ? "bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600"
-                          : "border-orange-200 hover:bg-orange-50"
+                          ? "bg-gradient-to-r from-[#dc143c] to-[#b91c1c]"
+                          : "border-red-200 hover:bg-red-50"
                       }`}
                       onClick={() => handleTemplateSelect(template)}
                     >
@@ -1089,7 +1093,7 @@ export default function AdminContact() {
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder="Admin name"
-                    className="border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                    className="border-red-200 focus:border-red-400 focus:ring-red-400"
                   />
                 </div>
                 <div>
@@ -1102,7 +1106,7 @@ export default function AdminContact() {
                     value={senderEmail}
                     onChange={(e) => setSenderEmail(e.target.value)}
                     placeholder="admin@example.com"
-                    className="border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                    className="border-red-200 focus:border-red-400 focus:ring-red-400"
                   />
                 </div>
               </div>
@@ -1117,14 +1121,15 @@ export default function AdminContact() {
                   onChange={(e) => setReplyMessage(e.target.value)}
                   placeholder="Type your reply message here..."
                   rows={8}
-                  className="resize-none border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                  className="resize-none border-red-200 focus:border-red-400 focus:ring-red-400"
                 />
               </div>
 
               <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-3">
                 <p className="text-xs text-blue-800 flex items-center gap-2">
                   <Mail className="w-4 h-4" />
-                  This reply will be stored in the conversation history and sent to: <strong>{selectedContact.email}</strong>
+                  This reply will be stored in the conversation history and sent to:{" "}
+                  <strong>{selectedContact.email}</strong>
                 </p>
               </div>
             </div>
@@ -1134,14 +1139,14 @@ export default function AdminContact() {
               variant="outline"
               onClick={() => setReplyDialogOpen(false)}
               disabled={isSending}
-              className="border-orange-300 text-orange-600 hover:bg-orange-50"
+              className="border-red-300 text-red-600 hover:bg-red-50"
             >
               Cancel
             </Button>
             <Button
               onClick={handleSendReply}
               disabled={isSending || !replyMessage.trim() || !senderName.trim() || !senderEmail.trim()}
-              className="bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600"
+              className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] hover:from-[#b91c1c] hover:to-[#991b1b]"
             >
               {isSending ? (
                 <>

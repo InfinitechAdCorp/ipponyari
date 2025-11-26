@@ -1,24 +1,25 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import type React from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
-import { 
-  Trash2, 
-  Edit2, 
-  Plus, 
-  Search, 
-  Loader2, 
-  ArrowUpDown, 
-  Eye, 
+import {
+  Trash2,
+  Edit2,
+  Plus,
+  Search,
+  Loader2,
+  ArrowUpDown,
+  Eye,
   MoreHorizontal,
   Megaphone,
   EyeOff,
-  Calendar
+  Calendar,
 } from "lucide-react"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
@@ -40,7 +41,6 @@ import {
   DialogFooter,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -94,7 +94,7 @@ const scrollbarStyles = `
   /* Firefox scrollbar */
   scrollbar-width: thin;
   scrollbar-color: #9ca3af #f3f4f6;
-`;
+`
 
 interface Announcement {
   id: number
@@ -137,11 +137,11 @@ export default function AdminAnnouncementsPage() {
           "Content-Type": "application/json",
         },
       })
-      
+
       if (!response.ok) {
         throw new Error(`Failed to fetch announcements: ${response.status}`)
       }
-      
+
       const data = await response.json()
       setAnnouncements(Array.isArray(data) ? data : data.data || [])
     } catch (error) {
@@ -171,7 +171,7 @@ export default function AdminAnnouncementsPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    
+
     if (!formData.title.trim() || !formData.content.trim()) {
       toast({
         title: "Validation Error",
@@ -325,11 +325,7 @@ export default function AdminAnnouncementsPage() {
     {
       accessorKey: "content",
       header: "Content",
-      cell: ({ row }) => (
-        <div className="max-w-xs truncate text-gray-600 hidden sm:block">
-          {row.original.content}
-        </div>
-      ),
+      cell: ({ row }) => <div className="max-w-xs truncate text-gray-600 hidden sm:block">{row.original.content}</div>,
     },
     {
       accessorKey: "is_active",
@@ -391,16 +387,17 @@ export default function AdminAnnouncementsPage() {
                   <span className="ml-1 sr-only sm:not-sr-only hidden sm:inline">View</span>
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[100vh] max-h-[90vh] md:max-w-[500px] overflow-y-hidden bg-gradient-to-br from-orange-50 to-red-50">
+              <DialogContent className="sm:max-w-[100vh] max-h-[90vh] md:max-w-[500px] overflow-y-hidden bg-gradient-to-br from-red-50 to-rose-50">
                 {selectedAnnouncement && (
                   <>
-                    <DialogHeader className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-4 -m-6 mb-4 rounded-t-lg">
+                    <DialogHeader className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white p-4 -m-6 mb-4 rounded-t-lg">
                       <DialogTitle className="text-xl font-bold">Announcement Details</DialogTitle>
-                      <DialogDescription className="text-orange-100">Complete information for this announcement</DialogDescription>
+                      <DialogDescription className="text-red-100">
+                        Complete information for this announcement
+                      </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-3 sm:space-y-4 max-h-[60vh] overflow-y-auto">
                       <style>{scrollbarStyles}</style>
-                      
 
                       <div className="space-y-4">
                         <div className="flex justify-between items-center mb-4">
@@ -486,8 +483,8 @@ export default function AdminAnnouncementsPage() {
                     <AlertDialogHeader>
                       <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                       <AlertDialogDescription>
-                        This action cannot be undone. This will permanently delete the announcement "{announcement.title}" and
-                        remove it from the system.
+                        This action cannot be undone. This will permanently delete the announcement "
+                        {announcement.title}" and remove it from the system.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -549,18 +546,18 @@ export default function AdminAnnouncementsPage() {
   }, [itemsPerPage, globalFilter])
 
   const handleItemsPerPageChange = (value: string) => {
-    setItemsPerPage(value === "all" ? -1 : parseInt(value))
+    setItemsPerPage(value === "all" ? -1 : Number.parseInt(value))
   }
 
   if (loading) {
     return (
       <SidebarProvider defaultOpen={!isMobile}>
-        <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+        <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
           <AppSidebar />
           <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
             <div className="flex items-center justify-center min-h-screen w-full">
               <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-6 py-4 rounded-xl shadow-lg">
-                <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#dc143c]" />
                 <span className="text-gray-700 font-medium">Loading announcements...</span>
               </div>
             </div>
@@ -572,13 +569,13 @@ export default function AdminAnnouncementsPage() {
 
   return (
     <SidebarProvider defaultOpen={!isMobile}>
-      <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+      <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
         <AppSidebar />
         <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
           {isMobile && (
             <div className="sticky top-0 z-50 flex h-12 items-center gap-2 border-b bg-white/90 backdrop-blur-sm px-4 md:hidden shadow-sm">
               <SidebarTrigger className="-ml-1" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+              <span className="text-sm font-semibold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
                 Announcements
               </span>
             </div>
@@ -586,261 +583,272 @@ export default function AdminAnnouncementsPage() {
           <main className="flex-1 overflow-auto p-3 sm:p-4 md:p-6">
             <div className="w-full space-y-4 sm:space-y-6">
               <div className="justify-between space-y-4">
-                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
+                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-red-100 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
                   <div className="space-y-1">
-                  <h1 className="sm:text-4xl text-3xl pb-2 font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                    Announcements Management </h1>
-                    <p className="text-sm sm:text-base text-gray-600 mt-1">
-                      Create and manage customer announcements
-                    </p>
-                </div>
-              </div>
-
-              <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-orange-100 overflow-hidden p-0">
-                <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white">
-                  <div className="flex flex-col gap-4 p-4">
-                    <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-                      <div className={`${!isMobile && "max-w-sm"} relative flex-1`}>
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" />
-                        <Input
-                          placeholder="Search announcements..."
-                          value={globalFilter || ""}
-                          onChange={(event) => setGlobalFilter(event.target.value)}
-                          className="pl-9 pr-3 py-2 w-full bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:bg-white/30 focus:border-white/50 transition-all duration-200"
-                        />
-                      </div>
-
-                      <Dialog open={isCreateModalOpen} onOpenChange={setIsCreateModalOpen}>
-                        <DialogTrigger asChild>
-                          <Button
-                            size="sm"
-                            onClick={resetForm}
-                            className="shrink-0 bg-white text-orange-600 hover:bg-orange-50 hover:text-orange-700 font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
-                          >
-                            <Plus className="mr-2 h-4 w-4" />
-                            <span className="hidden sm:inline">Add Announcement</span>
-                            <span className="sm:hidden">Add</span>
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto bg-gradient-to-br from-orange-50 to-red-50">
-                          <DialogHeader className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-6 -m-6 mb-4 rounded-t-lg">
-                            <DialogTitle className="text-xl font-bold">
-                              {editingId ? "Edit Announcement" : "Add New Announcement"}
-                            </DialogTitle>
-                            <DialogDescription className="text-orange-100">
-                              {editingId ? "Update announcement details" : "Create a new announcement for your customers"}
-                            </DialogDescription>
-                          </DialogHeader>
-                          <form onSubmit={handleSubmit} className="space-y-6 py-4">
-                            <div className="grid grid-cols-1 gap-4">
-                              <div>
-                                <Label htmlFor="title" className="text-gray-700 font-medium">
-                                  Title
-                                </Label>
-                                <Input
-                                  id="title"
-                                  value={formData.title}
-                                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                                  required
-                                  disabled={isSubmitting}
-                                  placeholder="e.g., Special Holiday Hours"
-                                  className="mt-1 border-orange-200 focus:border-orange-400 focus:ring-orange-400"
-                                />
-                              </div>
-
-                              <div>
-                                <Label htmlFor="content" className="text-gray-700 font-medium">
-                                  Content
-                                </Label>
-                                <Textarea
-                                  id="content"
-                                  value={formData.content}
-                                  onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                                  required
-                                  rows={4}
-                                  disabled={isSubmitting}
-                                  placeholder="Enter announcement content..."
-                                  className="mt-1 resize-none border-orange-200 focus:border-orange-400 focus:ring-orange-400"
-                                />
-                              </div>
-
-                              <div className="flex items-center justify-between p-3 border-2 border-orange-200 rounded-lg bg-white/50 hover:bg-white/70 transition-colors">
-                                <Label htmlFor="isActive" className="flex items-center gap-2 cursor-pointer text-gray-700 font-medium">
-                                  <Megaphone className="w-4 h-4 text-orange-500" />
-                                  Active Status
-                                </Label>
-                                <Switch
-                                  id="isActive"
-                                  checked={formData.isActive}
-                                  onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
-                                  disabled={isSubmitting}
-                                />
-                              </div>
-                            </div>
-
-                            <DialogFooter className="gap-2">
-                              <Button
-                                type="button"
-                                variant="outline"
-                                onClick={() => {
-                                  setIsCreateModalOpen(false)
-                                  resetForm()
-                                }}
-                                disabled={isSubmitting}
-                                className="flex-1 sm:flex-none border-orange-300 text-orange-600 hover:bg-orange-50"
-                              >
-                                Cancel
-                              </Button>
-                              <Button
-                                type="submit"
-                                disabled={isSubmitting}
-                                className="flex-1 sm:flex-none bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-semibold shadow-lg"
-                              >
-                                {isSubmitting ? (
-                                  <>
-                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    {editingId ? "Updating..." : "Creating..."}
-                                  </>
-                                ) : (
-                                  <>{editingId ? "Update Announcement" : "Create Announcement"}</>
-                                )}
-                              </Button>
-                            </DialogFooter>
-                          </form>
-                        </DialogContent>
-                      </Dialog>
-                    </div>
+                    <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
+                      Announcement Management
+                    </h1>
+                    <p className="text-sm sm:text-base text-gray-600 mt-1">Create and manage announcements</p>
                   </div>
                 </div>
-                <CardContent className="p-0 bg-white">
-                  <div className="px-6 pb-6">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
-                      <div className="text-sm text-gray-600 font-medium">
-                        Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} announcements
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor="items-per-page" className="text-sm text-gray-600 whitespace-nowrap">
-                          Items per page:
-                        </Label>
-                        <Select value={itemsPerPage === -1 ? "all" : itemsPerPage.toString()} onValueChange={handleItemsPerPageChange}>
-                          <SelectTrigger id="items-per-page" className="w-[100px] border-orange-200 focus:border-orange-400 focus:ring-orange-400">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="10">10</SelectItem>
-                            <SelectItem value="25">25</SelectItem>
-                            <SelectItem value="50">50</SelectItem>
-                            <SelectItem value="100">100</SelectItem>
-                            <SelectItem value="all">All</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </div>
-                    <div className="w-full">
-                      <div className="rounded-lg border border-orange-200 overflow-hidden shadow-lg">
-                        <div className="overflow-x-auto">
-                          <table className="w-full min-w-[600px]">
-                            <thead className="bg-gradient-to-r from-orange-100 to-red-100">
-                              {table.getHeaderGroups().map((headerGroup) => (
-                                <tr key={headerGroup.id} className="border-b border-orange-200">
-                                  {headerGroup.headers.map((header) => (
-                                    <th
-                                      key={header.id}
-                                      className="text-left p-3 sm:p-4 text-sm font-semibold text-gray-700 tracking-wide"
-                                    >
-                                      {header.isPlaceholder
-                                        ? null
-                                        : flexRender(
-                                            header.column.columnDef.header,
-                                            header.getContext()
-                                          )}
-                                    </th>
-                                  ))}
-                                </tr>
-                              ))}
-                            </thead>
-                            <tbody>
-                              {paginatedRows.map((row, index) => (
-                                <tr
-                                  key={row.id}
-                                  className={`border-b border-orange-100 hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50 transition-all duration-200 ${
-                                    index % 2 === 0 ? "bg-white" : "bg-orange-25"
-                                  }`}
+
+                <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-red-100 overflow-hidden p-0">
+                  <div className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white">
+                    <div className="flex flex-col gap-4 p-4">
+                      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                        <div className={`${!isMobile && "max-w-sm"} relative flex-1`}>
+                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" />
+                          <Input
+                            placeholder="Search announcements..."
+                            value={globalFilter || ""}
+                            onChange={(event) => setGlobalFilter(event.target.value)}
+                            className="pl-9 pr-3 py-2 w-full bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:bg-white/30 focus:border-white/50 transition-all duration-200"
+                          />
+                        </div>
+
+                        <Dialog open={isCreateModalOpen} onOpenChange={setIsCreateModalOpen}>
+                          <DialogTrigger asChild>
+                            <Button
+                              size="sm"
+                              onClick={resetForm}
+                              className="shrink-0 bg-white text-orange-600 hover:bg-orange-50 hover:text-orange-700 font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+                            >
+                              <Plus className="mr-2 h-4 w-4" />
+                              <span className="hidden sm:inline">Add Announcement</span>
+                              <span className="sm:hidden">Add</span>
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto bg-gradient-to-br from-red-50 to-rose-50">
+                            <DialogHeader className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white p-6 -m-6 mb-4 rounded-t-lg">
+                              <DialogTitle className="text-xl font-bold">
+                                {editingId ? "Edit Announcement" : "Add New Announcement"}
+                              </DialogTitle>
+                              <DialogDescription className="text-red-100">
+                                {editingId
+                                  ? "Update announcement details"
+                                  : "Create a new announcement for your customers"}
+                              </DialogDescription>
+                            </DialogHeader>
+                            <form onSubmit={handleSubmit} className="space-y-6 py-4">
+                              <div className="grid grid-cols-1 gap-4">
+                                <div>
+                                  <Label htmlFor="title" className="text-gray-700 font-medium">
+                                    Title
+                                  </Label>
+                                  <Input
+                                    id="title"
+                                    value={formData.title}
+                                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                                    required
+                                    disabled={isSubmitting}
+                                    placeholder="e.g., Special Holiday Hours"
+                                    className="mt-1 border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                                  />
+                                </div>
+
+                                <div>
+                                  <Label htmlFor="content" className="text-gray-700 font-medium">
+                                    Content
+                                  </Label>
+                                  <Textarea
+                                    id="content"
+                                    value={formData.content}
+                                    onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                                    required
+                                    rows={4}
+                                    disabled={isSubmitting}
+                                    placeholder="Enter announcement content..."
+                                    className="mt-1 resize-none border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                                  />
+                                </div>
+
+                                <div className="flex items-center justify-between p-3 border-2 border-orange-200 rounded-lg bg-white/50 hover:bg-white/70 transition-colors">
+                                  <Label
+                                    htmlFor="isActive"
+                                    className="flex items-center gap-2 cursor-pointer text-gray-700 font-medium"
+                                  >
+                                    <Megaphone className="w-4 h-4 text-orange-500" />
+                                    Active Status
+                                  </Label>
+                                  <Switch
+                                    id="isActive"
+                                    checked={formData.isActive}
+                                    onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
+                                    disabled={isSubmitting}
+                                  />
+                                </div>
+                              </div>
+
+                              <DialogFooter className="gap-2">
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  onClick={() => {
+                                    setIsCreateModalOpen(false)
+                                    resetForm()
+                                  }}
+                                  disabled={isSubmitting}
+                                  className="flex-1 sm:flex-none border-orange-300 text-orange-600 hover:bg-orange-50"
                                 >
-                                  {row.getVisibleCells().map((cell) => (
-                                    <td key={cell.id} className="p-3 sm:p-4 text-sm">
-                                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
+                                  Cancel
+                                </Button>
+                                <Button
+                                  type="submit"
+                                  disabled={isSubmitting}
+                                  className="flex-1 sm:flex-none bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-semibold shadow-lg"
+                                >
+                                  {isSubmitting ? (
+                                    <>
+                                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                      {editingId ? "Updating..." : "Creating..."}
+                                    </>
+                                  ) : (
+                                    <>{editingId ? "Update Announcement" : "Create Announcement"}</>
+                                  )}
+                                </Button>
+                              </DialogFooter>
+                            </form>
+                          </DialogContent>
+                        </Dialog>
                       </div>
-                      {table.getRowModel().rows.length === 0 && (
-                        <div className="text-center py-12 text-gray-500 bg-white rounded-lg border border-orange-200 mt-4">
-                          <div className="bg-gradient-to-r from-orange-100 to-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <Megaphone className="w-8 h-8 text-orange-500" />
-                          </div>
-                          <p className="text-lg font-medium text-gray-700">No announcements found</p>
-                          {globalFilter && <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms</p>}
-                          {!globalFilter && announcements.length === 0 && (
-                            <p className="text-sm mt-1 text-gray-500">Create your first announcement to get started</p>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Pagination Controls */}
-                      {totalPages > 1 && (
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-4 border-t border-orange-200">
-                          <div className="text-sm text-gray-600">
-                            Page {currentPage} of {totalPages}
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage(1)}
-                              disabled={currentPage === 1}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              First
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                              disabled={currentPage === 1}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Previous
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                              disabled={currentPage === totalPages}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Next
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage(totalPages)}
-                              disabled={currentPage === totalPages}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Last
-                            </Button>
-                          </div>
-                        </div>
-                      )}
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                  <CardContent className="p-0 bg-white">
+                    <div className="px-6 pb-6">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
+                        <div className="text-sm text-gray-600 font-medium">
+                          Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} announcements
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Label htmlFor="items-per-page" className="text-sm text-gray-600 whitespace-nowrap">
+                            Items per page:
+                          </Label>
+                          <Select
+                            value={itemsPerPage === -1 ? "all" : itemsPerPage.toString()}
+                            onValueChange={handleItemsPerPageChange}
+                          >
+                            <SelectTrigger
+                              id="items-per-page"
+                              className="w-[100px] border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                            >
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="10">10</SelectItem>
+                              <SelectItem value="25">25</SelectItem>
+                              <SelectItem value="50">50</SelectItem>
+                              <SelectItem value="100">100</SelectItem>
+                              <SelectItem value="all">All</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      <div className="w-full">
+                        <div className="rounded-lg border border-orange-200 overflow-hidden shadow-lg">
+                          <div className="overflow-x-auto">
+                            <table className="w-full min-w-[600px]">
+                              <thead className="bg-gradient-to-r from-orange-100 to-red-100">
+                                {table.getHeaderGroups().map((headerGroup) => (
+                                  <tr key={headerGroup.id} className="border-b border-orange-200">
+                                    {headerGroup.headers.map((header) => (
+                                      <th
+                                        key={header.id}
+                                        className="text-left p-3 sm:p-4 text-sm font-semibold text-gray-700 tracking-wide"
+                                      >
+                                        {header.isPlaceholder
+                                          ? null
+                                          : flexRender(header.column.columnDef.header, header.getContext())}
+                                      </th>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </thead>
+                              <tbody>
+                                {paginatedRows.map((row, index) => (
+                                  <tr
+                                    key={row.id}
+                                    className={`border-b border-orange-100 hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50 transition-all duration-200 ${
+                                      index % 2 === 0 ? "bg-white" : "bg-orange-25"
+                                    }`}
+                                  >
+                                    {row.getVisibleCells().map((cell) => (
+                                      <td key={cell.id} className="p-3 sm:p-4 text-sm">
+                                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        {table.getRowModel().rows.length === 0 && (
+                          <div className="text-center py-12 text-gray-500 bg-white rounded-lg border border-orange-200 mt-4">
+                            <div className="bg-gradient-to-r from-orange-100 to-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                              <Megaphone className="w-8 h-8 text-orange-500" />
+                            </div>
+                            <p className="text-lg font-medium text-gray-700">No announcements found</p>
+                            {globalFilter && (
+                              <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms</p>
+                            )}
+                            {!globalFilter && announcements.length === 0 && (
+                              <p className="text-sm mt-1 text-gray-500">
+                                Create your first announcement to get started
+                              </p>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Pagination Controls */}
+                        {totalPages > 1 && (
+                          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-4 border-t border-orange-200">
+                            <div className="text-sm text-gray-600">
+                              Page {currentPage} of {totalPages}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(1)}
+                                disabled={currentPage === 1}
+                                className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
+                              >
+                                First
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                                disabled={currentPage === 1}
+                                className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
+                              >
+                                Previous
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                                disabled={currentPage === totalPages}
+                                className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
+                              >
+                                Next
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(totalPages)}
+                                disabled={currentPage === totalPages}
+                                className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
+                              >
+                                Last
+                              </Button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </main>

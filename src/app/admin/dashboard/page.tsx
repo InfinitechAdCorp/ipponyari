@@ -4,9 +4,8 @@ import { useEffect, useState } from "react"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, ChevronRight, Plus, Users, Calendar } from "lucide-react"
+import { ChevronLeft, ChevronRight, Users, Calendar } from "lucide-react"
 import { Loader2, Download, FileText } from "lucide-react"
 import {
   AreaChart,
@@ -24,7 +23,7 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  TooltipProps,
+  type TooltipProps,
 } from "recharts"
 
 interface AnalyticsData {
@@ -54,19 +53,19 @@ interface AnalyticsData {
 type TimePeriod = "daily" | "weekly" | "quarterly" | "yearly"
 
 const statusColors = {
-  delivered: "#ef4444",
-  preparing: "#f97316",
-  confirmed: "#ea580c",
-  ready: "#dc2626",
+  delivered: "#dc143c",
+  preparing: "#b91c1c",
+  confirmed: "#991b1b",
+  ready: "#dc143c",
   pending: "#fbbf24",
   cancelled: "#6b7280",
 }
 
 const paymentColors = {
-  gcash: "#ef4444",
-  cash: "#f97316",
-  maya: "#ea580c",
-  bpi: "#dc2626",
+  gcash: "#dc143c",
+  cash: "#b91c1c",
+  maya: "#991b1b",
+  bpi: "#dc143c",
   paypal: "#fbbf24",
 }
 
@@ -91,7 +90,7 @@ async function exportToPDF(analytics: AnalyticsData, timePeriod: string) {
   doc.setTextColor(255, 255, 255)
   doc.setFontSize(28)
   doc.setFont("helvetica", "bold")
-  const reportTitle = `Izakaya ${timePeriod.charAt(0).toUpperCase() + timePeriod.slice(1)} Report`
+  const reportTitle = `ipponyari ${timePeriod.charAt(0).toUpperCase() + timePeriod.slice(1)} Report`
   doc.text(reportTitle, margin, 15)
 
   doc.setFontSize(11)
@@ -170,7 +169,11 @@ async function exportToPDF(analytics: AnalyticsData, timePeriod: string) {
       ["Product Name", "Orders", "Revenue"],
       ...analytics.popularProducts
         .slice(0, 10)
-        .map((p) => [(p.name || "").substring(0, 40), String(p.total_sold || 0), `P${(p.revenue || 0).toLocaleString()}`]),
+        .map((p) => [
+          (p.name || "").substring(0, 40),
+          String(p.total_sold || 0),
+          `P${(p.revenue || 0).toLocaleString()}`,
+        ]),
     ]
 
     autoTable.default(doc, {
@@ -219,7 +222,11 @@ async function exportToPDF(analytics: AnalyticsData, timePeriod: string) {
 
     const categoryTableData = [
       ["Category", "Orders", "Revenue"],
-      ...analytics.categoryData.map((c) => [c.category || "", String(c.total_sold || 0), `P${(c.revenue || 0).toLocaleString()}`]),
+      ...analytics.categoryData.map((c) => [
+        c.category || "",
+        String(c.total_sold || 0),
+        `P${(c.revenue || 0).toLocaleString()}`,
+      ]),
     ]
 
     autoTable.default(doc, {
@@ -289,7 +296,7 @@ async function exportToPDF(analytics: AnalyticsData, timePeriod: string) {
 
   const periodName = timePeriod.charAt(0).toUpperCase() + timePeriod.slice(1)
   const dateStr = new Date().toISOString().split("T")[0]
-  doc.save(`Izakaya ${periodName} Report ${dateStr}.pdf`)
+  doc.save(`ipponyari ${periodName} Report ${dateStr}.pdf`)
 }
 
 async function exportToExcel(analytics: AnalyticsData, timePeriod: string) {
@@ -333,7 +340,7 @@ async function exportToExcel(analytics: AnalyticsData, timePeriod: string) {
 
   const periodName = timePeriod.charAt(0).toUpperCase() + timePeriod.slice(1)
   const dateStr = new Date().toISOString().split("T")[0]
-  XLSX.writeFile(workbook, `Izakaya ${periodName} Report ${dateStr}.xlsx`)
+  XLSX.writeFile(workbook, `ipponyari ${periodName} Report ${dateStr}.xlsx`)
 }
 
 export default function AdminDashboard() {
@@ -422,12 +429,12 @@ export default function AdminDashboard() {
   if (loading) {
     return (
       <SidebarProvider defaultOpen={!isMobile}>
-        <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+        <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
           <AppSidebar />
           <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
             <div className="flex items-center justify-center min-h-screen w-full">
               <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-6 py-4 rounded-xl shadow-lg">
-                <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#dc143c]" />
                 <span className="text-gray-700 font-medium">Loading analytics...</span>
               </div>
             </div>
@@ -440,17 +447,19 @@ export default function AdminDashboard() {
   if (error || !analytics) {
     return (
       <SidebarProvider defaultOpen={!isMobile}>
-        <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+        <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
           <AppSidebar />
           <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
             <div className="flex items-center justify-center min-h-screen w-full">
               <div className="text-center bg-white/80 backdrop-blur-sm p-8 rounded-xl shadow-lg max-w-md">
                 <h2 className="text-2xl font-bold text-red-800 mb-4">Failed to load analytics</h2>
                 <p className="text-red-600 mb-4">{error || "No data available"}</p>
-                <p className="text-sm text-red-500 mb-4">Please ensure your API server is running and properly configured.</p>
+                <p className="text-sm text-red-500 mb-4">
+                  Please ensure your API server is running and properly configured.
+                </p>
                 <button
                   onClick={() => window.location.reload()}
-                  className="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors"
+                  className="px-4 py-2 bg-[#dc143c] text-white rounded-lg hover:bg-[#b91c1c] transition-colors"
                 >
                   Retry
                 </button>
@@ -554,24 +563,26 @@ export default function AdminDashboard() {
 
   return (
     <SidebarProvider defaultOpen={!isMobile}>
-      <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+      <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
         <AppSidebar />
         <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
           {isMobile && (
             <div className="sticky top-0 z-50 flex h-12 items-center gap-2 border-b bg-white/90 backdrop-blur-sm px-4 md:hidden shadow-sm">
               <SidebarTrigger className="-ml-1" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">Dashboard</span>
+              <span className="text-sm font-semibold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
+                Dashboard
+              </span>
             </div>
           )}
           <main className="flex-1 overflow-auto p-3 sm:p-4 md:p-6">
             <div className="max-w-7xl mx-auto space-y-8">
-              <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100">
+              <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-red-100">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
-                    <h1 className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent mb-2">
+                    <h1 className="text-2xl sm:text-4xl font-bold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent mb-2">
                       Admin Dashboard
                     </h1>
-                    <p className="text-orange-700 text-base sm:text-lg">Restaurant Analytics & Insights</p>
+                    <p className="text-[#b91c1c] text-base sm:text-lg">Restaurant Analytics & Insights</p>
                   </div>
 
                   <div className="flex flex-col gap-3">
@@ -583,8 +594,8 @@ export default function AdminDashboard() {
                           variant={timePeriod === period ? "default" : "outline"}
                           className={`capitalize ${
                             timePeriod === period
-                              ? "bg-orange-600 hover:bg-orange-700 text-white"
-                              : "border-orange-300 text-orange-700"
+                              ? "bg-[#dc143c] hover:bg-[#b91c1c] text-white"
+                              : "border-red-300 text-[#b91c1c]"
                           }`}
                         >
                           {period}
@@ -595,7 +606,7 @@ export default function AdminDashboard() {
                       <Button
                         onClick={handleExportPDF}
                         disabled={exporting}
-                        className="bg-red-600 hover:bg-red-700 text-white flex items-center gap-2"
+                        className="bg-[#dc143c] hover:bg-[#b91c1c] text-white flex items-center gap-2"
                       >
                         {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
                         PDF
@@ -613,14 +624,20 @@ export default function AdminDashboard() {
                 </div>
               </div>
 
-              <div className={`grid grid-cols-1 ${isMobile ? "grid-cols-2" : isTablet ? "grid-cols-3" : "grid-cols-5 "}  gap-6`}>
+              <div
+                className={`grid grid-cols-1 ${isMobile ? "grid-cols-2" : isTablet ? "grid-cols-3" : "grid-cols-5 "}  gap-6`}
+              >
                 <Card className="border-red-200 bg-gradient-to-br from-red-500 to-orange-500 text-white shadow-xl">
                   <CardHeader>
                     <CardTitle className="text-sm font-medium text-red-100">Total Sales</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">₱{(analytics.keyMetrics?.totalRevenue || 0).toLocaleString()}</div>
-                    <p className="text-xs text-red-100 mt-1">+{analytics.keyMetrics?.growthRate || 0}% from last month</p>
+                    <div className="text-2xl font-bold">
+                      ₱{(analytics.keyMetrics?.totalRevenue || 0).toLocaleString()}
+                    </div>
+                    <p className="text-xs text-red-100 mt-1">
+                      +{analytics.keyMetrics?.growthRate || 0}% from last month
+                    </p>
                   </CardContent>
                 </Card>
 
@@ -629,7 +646,9 @@ export default function AdminDashboard() {
                     <CardTitle className="text-sm font-medium text-orange-100">Total Orders</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{(analytics.keyMetrics?.totalOrders || 0).toLocaleString()}</div>
+                    <div className="text-2xl font-bold">
+                      {(analytics.keyMetrics?.totalOrders || 0).toLocaleString()}
+                    </div>
                     <p className="text-xs text-orange-100 mt-1">Last 30 days</p>
                   </CardContent>
                 </Card>
@@ -639,7 +658,9 @@ export default function AdminDashboard() {
                     <CardTitle className="text-sm font-medium text-red-100">Avg Order Value</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">₱{(analytics.keyMetrics?.averageOrderValue || 0).toLocaleString()}</div>
+                    <div className="text-2xl font-bold">
+                      ₱{(analytics.keyMetrics?.averageOrderValue || 0).toLocaleString()}
+                    </div>
                     <p className="text-xs text-red-100 mt-1">Per order average</p>
                   </CardContent>
                 </Card>
@@ -649,7 +670,9 @@ export default function AdminDashboard() {
                     <CardTitle className="text-sm font-medium text-orange-100">Total Customers</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{(analytics.keyMetrics?.totalCustomers || 0).toLocaleString()}</div>
+                    <div className="text-2xl font-bold">
+                      {(analytics.keyMetrics?.totalCustomers || 0).toLocaleString()}
+                    </div>
                     <p className="text-xs text-orange-100 mt-1">Unique customers</p>
                   </CardContent>
                 </Card>
@@ -714,11 +737,13 @@ export default function AdminDashboard() {
                         <div>
                           <div className="flex justify-between items-center mb-1">
                             <span className="text-sm font-medium text-purple-700">Walk-in</span>
-                            <span className="text-sm font-bold text-purple-700">{analytics.reservationData.totalWalkIns}</span>
+                            <span className="text-sm font-bold text-purple-700">
+                              {analytics.reservationData.totalWalkIns}
+                            </span>
                           </div>
                           <div className="w-full bg-purple-200 rounded-full h-2.5">
-                            <div 
-                              className="bg-purple-600 h-2.5 rounded-full" 
+                            <div
+                              className="bg-purple-600 h-2.5 rounded-full"
                               style={{ width: `${analytics.reservationData.walkInPercentage || 0}%` }}
                             ></div>
                           </div>
@@ -726,11 +751,13 @@ export default function AdminDashboard() {
                         <div>
                           <div className="flex justify-between items-center mb-1">
                             <span className="text-sm font-medium text-blue-700">Online</span>
-                            <span className="text-sm font-bold text-blue-700">{analytics.reservationData.totalOnline}</span>
+                            <span className="text-sm font-bold text-blue-700">
+                              {analytics.reservationData.totalOnline}
+                            </span>
                           </div>
                           <div className="w-full bg-blue-200 rounded-full h-2.5">
-                            <div 
-                              className="bg-blue-600 h-2.5 rounded-full" 
+                            <div
+                              className="bg-blue-600 h-2.5 rounded-full"
                               style={{ width: `${analytics.reservationData.onlinePercentage || 0}%` }}
                             ></div>
                           </div>
@@ -779,26 +806,26 @@ export default function AdminDashboard() {
                         <YAxis stroke="#4f46e5" />
                         <Tooltip content={<ReservationTooltip />} />
                         <Legend />
-                        <Line 
-                          type="monotone" 
-                          dataKey="walkIn" 
-                          stroke="#9333ea" 
+                        <Line
+                          type="monotone"
+                          dataKey="walkIn"
+                          stroke="#9333ea"
                           strokeWidth={2}
                           name="Walk-in"
                           dot={{ fill: "#9333ea", r: 4 }}
                         />
-                        <Line 
-                          type="monotone" 
-                          dataKey="online" 
-                          stroke="#3b82f6" 
+                        <Line
+                          type="monotone"
+                          dataKey="online"
+                          stroke="#3b82f6"
                           strokeWidth={2}
                           name="Online"
                           dot={{ fill: "#3b82f6", r: 4 }}
                         />
-                        <Line 
-                          type="monotone" 
-                          dataKey="total" 
-                          stroke="#6366f1" 
+                        <Line
+                          type="monotone"
+                          dataKey="total"
+                          stroke="#6366f1"
                           strokeWidth={2}
                           strokeDasharray="5 5"
                           name="Total"
@@ -813,7 +840,9 @@ export default function AdminDashboard() {
               <Card className="border-red-200 bg-white/70 backdrop-blur-sm shadow-xl">
                 <CardHeader>
                   <CardTitle className="text-red-800">Revenue Trends</CardTitle>
-                  <CardDescription className="text-red-600">Daily revenue and order count for the last 30 days</CardDescription>
+                  <CardDescription className="text-red-600">
+                    Daily revenue and order count for the last 30 days
+                  </CardDescription>
                 </CardHeader>
                 <CardContent>
                   {analytics.revenueData && analytics.revenueData.length > 0 ? (
@@ -833,7 +862,9 @@ export default function AdminDashboard() {
                       </AreaChart>
                     </ResponsiveContainer>
                   ) : (
-                    <div className="h-[300px] flex items-center justify-center text-gray-500">No revenue data available</div>
+                    <div className="h-[300px] flex items-center justify-center text-gray-500">
+                      No revenue data available
+                    </div>
                   )}
                 </CardContent>
               </Card>
@@ -867,14 +898,19 @@ export default function AdminDashboard() {
                             }}
                           >
                             {analytics.orderStatusData.map((entry, index) => (
-                              <Cell key={`cell-${index}`} fill={statusColors[entry.status as keyof typeof statusColors]} />
+                              <Cell
+                                key={`cell-${index}`}
+                                fill={statusColors[entry.status as keyof typeof statusColors]}
+                              />
                             ))}
                           </Pie>
-                          <Tooltip content={OrderStatusDataTooltip}/>
+                          <Tooltip content={OrderStatusDataTooltip} />
                         </PieChart>
                       </ResponsiveContainer>
                     ) : (
-                      <div className="h-[250px] flex items-center justify-center text-gray-500">No order status data available</div>
+                      <div className="h-[250px] flex items-center justify-center text-gray-500">
+                        No order status data available
+                      </div>
                     )}
                   </CardContent>
                 </Card>
@@ -905,7 +941,9 @@ export default function AdminDashboard() {
                         </BarChart>
                       </ResponsiveContainer>
                     ) : (
-                      <div className="h-[250px] flex items-center justify-center text-gray-500">No payment method data available</div>
+                      <div className="h-[250px] flex items-center justify-center text-gray-500">
+                        No payment method data available
+                      </div>
                     )}
                   </CardContent>
                 </Card>
@@ -963,7 +1001,11 @@ export default function AdminDashboard() {
                 <CardContent>
                   {analytics.categoryData && analytics.categoryData.length > 0 ? (
                     <ResponsiveContainer width="100%" height={300}>
-                      <BarChart data={analytics.categoryData} layout="horizontal" margin={{ left: 0, right: 20, top: 10, bottom: 10 }}>
+                      <BarChart
+                        data={analytics.categoryData}
+                        layout="horizontal"
+                        margin={{ left: 0, right: 20, top: 10, bottom: 10 }}
+                      >
                         <CartesianGrid strokeDasharray="3 3" stroke="#fecaca" />
                         <XAxis dataKey="category" type="category" width={80} tick={{ fontSize: 12 }} stroke="#fffff" />
                         <YAxis type="number" domain={[0, (dataMax: number) => Math.max(dataMax + 500, 5000)]} />
@@ -972,7 +1014,9 @@ export default function AdminDashboard() {
                       </BarChart>
                     </ResponsiveContainer>
                   ) : (
-                    <div className="h-[300px] flex items-center justify-center text-gray-500">No category data available</div>
+                    <div className="h-[300px] flex items-center justify-center text-gray-500">
+                      No category data available
+                    </div>
                   )}
                 </CardContent>
               </Card>

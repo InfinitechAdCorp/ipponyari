@@ -124,7 +124,7 @@ export default function TestimonialsPage() {
             Guest Stories
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Discover why guests keep coming back to Izakaya Tori Ichizu
+            Discover why guests keep coming back to Ipponyari Japanese Restaurant
           </p>
         </div>
 

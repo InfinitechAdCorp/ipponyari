@@ -14,7 +14,6 @@ import {
   Search,
   Loader2,
   ArrowUpDown,
-  Edit,
   Package,
   Clock,
   CheckCircle,
@@ -26,7 +25,7 @@ import {
   Trash2,
   Receipt,
   Download,
-  Image as ImageIcon,
+  ImageIcon,
 } from "lucide-react"
 import {
   DropdownMenu,
@@ -46,13 +45,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Badge } from "@/components/ui/badge"
 import { useState, useEffect } from "react"
@@ -188,20 +181,20 @@ export default function OrdersAdminPage() {
 
     try {
       const dailyCounts: { [key: string]: number } = {}
-      
+
       orders.forEach((order) => {
         if (order.order_status !== status) return
-        
+
         const orderDate = new Date(order.updated_at || order.created_at)
         const dateKey = orderDate.toLocaleDateString("en-US", {
           month: "short",
           day: "2-digit",
           year: "numeric",
         })
-        
+
         dailyCounts[dateKey] = (dailyCounts[dateKey] || 0) + 1
       })
-      
+
       return dailyCounts
     } catch (error) {
       console.error("Error calculating daily orders:", error)
@@ -215,10 +208,10 @@ export default function OrdersAdminPage() {
     const sortedDates = Object.keys(dailyData).sort((a, b) => {
       return new Date(b).getTime() - new Date(a).getTime()
     })
-    
-    return sortedDates.slice(0, 7).map(date => ({
+
+    return sortedDates.slice(0, 7).map((date) => ({
       date,
-      count: dailyData[date]
+      count: dailyData[date],
     }))
   }
 
@@ -226,12 +219,12 @@ export default function OrdersAdminPage() {
   const calculateAveragePerDay = (orders: Order[], status: string): string => {
     const dailyData = calculateOrdersPerDay(orders, status)
     const counts = Object.values(dailyData)
-    
+
     if (counts.length === 0) return "0.0"
-    
+
     const total = counts.reduce((sum, count) => sum + count, 0)
     const average = total / counts.length
-    
+
     return average.toFixed(1)
   }
 
@@ -262,15 +255,15 @@ export default function OrdersAdminPage() {
   // Helper to get full receipt URL
   const getReceiptUrl = (receiptPath: string | null | undefined): string | null => {
     if (!receiptPath) return null
-    
+
     // If it's already a full URL, return as-is
-    if (receiptPath.startsWith('http://') || receiptPath.startsWith('https://')) {
+    if (receiptPath.startsWith("http://") || receiptPath.startsWith("https://")) {
       return receiptPath
     }
-    
+
     // Otherwise, prepend the Next.js public API URL
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || ''
-    return `${baseUrl}${receiptPath.startsWith('/') ? '' : '/'}${receiptPath}`
+    const baseUrl = process.env.NEXT_PUBLIC_API_URL || ""
+    return `${baseUrl}${receiptPath.startsWith("/") ? "" : "/"}${receiptPath}`
   }
 
   // View receipt image
@@ -289,18 +282,18 @@ export default function OrdersAdminPage() {
       if (!fullUrl) {
         throw new Error("Receipt URL is not available")
       }
-      
+
       const response = await fetch(fullUrl)
       const blob = await response.blob()
       const url = window.URL.createObjectURL(blob)
-      const link = document.createElement('a')
+      const link = document.createElement("a")
       link.href = url
       link.download = `receipt_${orderNumber}.png`
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)
       window.URL.revokeObjectURL(url)
-      
+
       toast({
         title: "Success",
         description: "Receipt downloaded successfully!",
@@ -357,13 +350,13 @@ export default function OrdersAdminPage() {
   }
 
   // Update order status with loading progress
-  const handleStatusUpdate = async (orderId: number, newStatus: string, fromSheet: boolean = false) => {
+  const handleStatusUpdate = async (orderId: number, newStatus: string, fromSheet = false) => {
     if (fromSheet) {
       setIsSheetUpdating(true)
     } else {
       setUpdatingStatus(orderId)
     }
-    
+
     try {
       const token = localStorage.getItem("auth_token")
       if (!token) {
@@ -373,7 +366,7 @@ export default function OrdersAdminPage() {
       console.log(`[Frontend] Updating order ${orderId} to status: ${newStatus}`)
 
       setUpdateProgress("Updating order status...")
-      
+
       const response = await fetch(`/api/orders/${orderId}`, {
         method: "PATCH",
         headers: {
@@ -385,7 +378,7 @@ export default function OrdersAdminPage() {
       })
 
       setUpdateProgress("Sending email notification...")
-      
+
       const result = await response.json()
       console.log(`[Frontend] Update response:`, result)
 
@@ -394,7 +387,7 @@ export default function OrdersAdminPage() {
       }
 
       setUpdateProgress("Finalizing...")
-      await new Promise(resolve => setTimeout(resolve, 500))
+      await new Promise((resolve) => setTimeout(resolve, 500))
 
       toast({
         title: "Success",
@@ -402,7 +395,7 @@ export default function OrdersAdminPage() {
       })
 
       await fetchOrders()
-      
+
       if (fromSheet && selectedOrder) {
         await fetchOrderDetails(selectedOrder.id)
       }
@@ -786,7 +779,7 @@ export default function OrdersAdminPage() {
                           <CardContent className="space-y-3">
                             <div className="relative w-full max-w-md mx-auto">
                               <img
-                                src={getReceiptUrl(selectedOrder.receipt_file) || ''}
+                                src={getReceiptUrl(selectedOrder.receipt_file) || ""}
                                 alt="Payment Receipt"
                                 className="w-full h-auto rounded-lg border-2 border-gray-300 shadow-md cursor-pointer hover:opacity-90 transition-opacity"
                                 onClick={() => handleViewReceipt(selectedOrder.receipt_file!)}
@@ -805,7 +798,9 @@ export default function OrdersAdminPage() {
                               <Button
                                 variant="outline"
                                 size="sm"
-                                onClick={() => handleDownloadReceipt(selectedOrder.receipt_file!, selectedOrder.order_number)}
+                                onClick={() =>
+                                  handleDownloadReceipt(selectedOrder.receipt_file!, selectedOrder.order_number)
+                                }
                                 className="gap-2"
                               >
                                 <Download className="w-4 h-4" />
@@ -1035,12 +1030,12 @@ export default function OrdersAdminPage() {
   if (loading) {
     return (
       <SidebarProvider defaultOpen={!isMobile}>
-        <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+        <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
           <AppSidebar />
-          <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
+          <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
             <div className="flex items-center justify-center min-h-screen w-full">
               <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-6 py-4 rounded-xl shadow-lg">
-                <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#dc143c]" />
                 <span className="text-gray-700 font-medium">Loading orders...</span>
               </div>
             </div>
@@ -1052,36 +1047,142 @@ export default function OrdersAdminPage() {
 
   return (
     <SidebarProvider defaultOpen={!isMobile}>
-      <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+      <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
         <AppSidebar />
-        <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
+        <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
           {isMobile && (
             <div className="sticky top-0 z-50 flex h-12 items-center gap-2 border-b bg-white/90 backdrop-blur-sm px-4 md:hidden shadow-sm">
               <SidebarTrigger className="-ml-1" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+              <span className="text-sm font-semibold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
                 Orders
               </span>
             </div>
           )}
           <main className="flex-1 overflow-auto p-3 sm:p-4 md:p-6">
-            <div className="max-w-full space-y-4 sm:space-y-6">
+            <div className="w-full space-y-4 sm:space-y-6">
               {/* Header */}
-              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100">
-                  <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                    Orders
-                  </h1>
-                  <p className="text-sm sm:text-base text-gray-600 mt-1">
-                    Manage customer orders and track delivery status
-                  </p>
-                  <p className="text-xs text-gray-500 mt-1">Showing all orders from all customers (Admin View)</p>
-                </div>
-                <div className="flex items-center gap-4 bg-white/70 backdrop-blur-sm rounded-xl p-4 shadow-lg border border-orange-100">
-                  <div className="flex items-center gap-2 text-sm">
-                    <span className="text-gray-600 font-medium">Total Revenue:</span>
-                    <span className="font-bold text-green-600 text-lg">₱{calculateTotalRevenue(orders)}</span>
+              <div className="justify-between space-y-4">
+                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-red-100 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
+                  <div className="space-y-1">
+                    <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
+                      Order Management
+                    </h1>
+                    <p className="text-sm sm:text-base text-gray-600 mt-1">Track and manage customer orders</p>
                   </div>
                 </div>
+
+                <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-red-100 overflow-hidden p-0">
+                  <div className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white">
+                    <div className="flex flex-col gap-4 p-4">
+                      <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                        <div className="relative flex-1 max-w-sm">
+                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" />
+                          <Input
+                            placeholder="Search orders..."
+                            value={globalFilter || ""}
+                            onChange={(event) => setGlobalFilter(event.target.value)}
+                            className="pl-9 pr-3 py-2 w-full bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:bg-white/30 focus:border-white/50"
+                          />
+                        </div>
+
+                        <div className="flex gap-2">
+                          <Select value={statusFilter} onValueChange={setStatusFilter}>
+                            <SelectTrigger className="w-32 bg-white/20 border-white/30 text-white focus:bg-white/30 focus:border-white/50">
+                              <SelectValue placeholder="Status" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="all">All Status</SelectItem>
+                              {orderStatuses.map((status) => (
+                                <SelectItem key={status.value} value={status.value}>
+                                  {status.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+
+                          <Select value={paymentMethodFilter} onValueChange={setPaymentMethodFilter}>
+                            <SelectTrigger className="w-32 bg-white/20 border-white/30 text-white focus:bg-white/30 focus:border-white/50">
+                              <SelectValue placeholder="Payment" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="all">All Payments</SelectItem>
+                              {paymentMethods.map((method) => (
+                                <SelectItem key={method.value} value={method.value}>
+                                  {method.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <CardContent className="p-0 bg-white">
+                    <div className="p-6 pt-4">
+                      <div className="text-sm text-gray-600 mb-4 font-medium">
+                        Showing {table.getFilteredRowModel().rows.length} of {orders.length} orders
+                      </div>
+                      <div className="w-full">
+                        {/* Updated table header and border colors to red */}
+                        <div className="rounded-lg border border-red-200 overflow-hidden shadow-lg">
+                          <div className="overflow-x-auto">
+                            <table className="w-full min-w-[800px]">
+                              {/* Updated table header gradient to red */}
+                              <thead className="bg-gradient-to-r from-red-100 to-rose-100">
+                                <tr className="border-b border-red-200">
+                                  {table.getHeaderGroups().map((headerGroup) =>
+                                    headerGroup.headers.map((header) => (
+                                      <th
+                                        key={header.id}
+                                        className="text-left p-2 sm:p-3 text-xs sm:text-sm font-semibold text-gray-700"
+                                      >
+                                        {header.isPlaceholder ? null : (
+                                          <div>
+                                            {typeof header.column.columnDef.header === "function"
+                                              ? header.column.columnDef.header(header.getContext())
+                                              : header.column.columnDef.header}
+                                          </div>
+                                        )}
+                                      </th>
+                                    )),
+                                  )}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {table.getRowModel().rows.map((row, index) => (
+                                  <tr
+                                    key={row.id}
+                                    className={`border-b border-red-200 hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50 transition-all duration-200 ${index % 2 === 0 ? "bg-white" : "bg-red-25"}`}
+                                  >
+                                    {row.getVisibleCells().map((cell) => (
+                                      <td key={cell.id} className="p-2 sm:p-3 text-xs sm:text-sm">
+                                        {typeof cell.column.columnDef.cell === "function"
+                                          ? cell.column.columnDef.cell(cell.getContext())
+                                          : (cell.getValue() as React.ReactNode)}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        {table.getRowModel().rows.length === 0 && (
+                          <div className="text-center py-12 text-gray-500 bg-white rounded-lg border border-red-200 mt-4">
+                            {/* Updated icon background to red */}
+                            <div className="bg-gradient-to-r from-red-100 to-rose-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                              <Package className="w-8 h-8 text-red-500" />
+                            </div>
+                            <p className="text-lg font-medium text-gray-700">No orders found</p>
+                            {globalFilter && (
+                              <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms or filters</p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
 
               {/* Stats Cards */}
@@ -1090,16 +1191,18 @@ export default function OrdersAdminPage() {
                   const count = orders.filter((order) => order.order_status === status.value).length
                   const Icon = status.icon
                   return (
+                    // Updated card background and border colors to red/crimson
                     <Card
                       key={status.value}
-                      className="p-4 bg-white/70 backdrop-blur-sm shadow-lg border border-orange-100 hover:shadow-xl transition-all duration-200"
+                      className="p-4 bg-gradient-to-br from-red-50 to-red-100 shadow-md border border-red-200 hover:shadow-lg transition-all duration-200"
                     >
                       <div className="flex flex-col gap-2">
                         <div className="flex items-center justify-between">
-                          <div className="bg-gradient-to-r from-orange-100 to-red-100 p-2 rounded-lg">
-                            <Icon className="w-5 h-5 text-orange-600" />
+                          {/* Updated icon background to crimson */}
+                          <div className="bg-gradient-to-r from-red-100 to-rose-100 p-2 rounded-lg">
+                            <Icon className="w-5 h-5 text-red-600" />
                           </div>
-                          <p className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+                          <p className="text-2xl font-bold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
                             {count}
                           </p>
                         </div>
@@ -1126,7 +1229,10 @@ export default function OrdersAdminPage() {
                     <p className="text-[10px] font-semibold text-green-700 mb-1.5">Last 7 Days:</p>
                     <div className="space-y-1.5">
                       {getRecentDaysData(orders, "delivered").map((item, index) => (
-                        <div key={index} className="flex justify-between items-center text-xs bg-white/60 px-2 py-1.5 rounded">
+                        <div
+                          key={index}
+                          className="flex justify-between items-center text-xs bg-white/60 px-2 py-1.5 rounded"
+                        >
                           <span className="text-green-700 font-medium">{item.date}</span>
                           <span className="bg-green-500 text-white px-2 py-0.5 rounded-full font-bold text-xs">
                             {item.count}
@@ -1154,7 +1260,10 @@ export default function OrdersAdminPage() {
                     <p className="text-[10px] font-semibold text-red-700 mb-1.5">Last 7 Days:</p>
                     <div className="space-y-1.5">
                       {getRecentDaysData(orders, "cancelled").map((item, index) => (
-                        <div key={index} className="flex justify-between items-center text-xs bg-white/60 px-2 py-1.5 rounded">
+                        <div
+                          key={index}
+                          className="flex justify-between items-center text-xs bg-white/60 px-2 py-1.5 rounded"
+                        >
                           <span className="text-red-700 font-medium">{item.date}</span>
                           <span className="bg-red-500 text-white px-2 py-0.5 rounded-full font-bold text-xs">
                             {item.count}
@@ -1168,117 +1277,6 @@ export default function OrdersAdminPage() {
                   </div>
                 </Card>
               </div>
-
-              {/* Filters and Search */}
-              <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-orange-100 overflow-hidden p-0">
-                <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white">
-                  <div className="flex flex-col gap-4 p-4">
-                    <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-                      <div className="relative flex-1 max-w-sm">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" />
-                        <Input
-                          placeholder="Search orders..."
-                          value={globalFilter || ""}
-                          onChange={(event) => setGlobalFilter(event.target.value)}
-                          className="pl-9 pr-3 py-2 w-full bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:bg-white/30 focus:border-white/50"
-                        />
-                      </div>
-
-                      <div className="flex gap-2">
-                        <Select value={statusFilter} onValueChange={setStatusFilter}>
-                          <SelectTrigger className="w-32 bg-white/20 border-white/30 text-white focus:bg-white/30 focus:border-white/50">
-                            <SelectValue placeholder="Status" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">All Status</SelectItem>
-                            {orderStatuses.map((status) => (
-                              <SelectItem key={status.value} value={status.value}>
-                                {status.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-
-                        <Select value={paymentMethodFilter} onValueChange={setPaymentMethodFilter}>
-                          <SelectTrigger className="w-32 bg-white/20 border-white/30 text-white focus:bg-white/30 focus:border-white/50">
-                            <SelectValue placeholder="Payment" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">All Payments</SelectItem>
-                            {paymentMethods.map((method) => (
-                              <SelectItem key={method.value} value={method.value}>
-                                {method.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <CardContent className="p-0 bg-white">
-                  <div className="p-6 pt-4">
-                    <div className="text-sm text-gray-600 mb-4 font-medium">
-                      Showing {table.getFilteredRowModel().rows.length} of {orders.length} orders
-                    </div>
-                    <div className="w-full">
-                      <div className="rounded-lg border border-orange-200 overflow-hidden shadow-lg">
-                        <div className="overflow-x-auto">
-                          <table className="w-full min-w-[800px]">
-                            <thead className="bg-gradient-to-r from-orange-100 to-red-100">
-                              <tr className="border-b border-orange-200">
-                                {table.getHeaderGroups().map((headerGroup) =>
-                                  headerGroup.headers.map((header) => (
-                                    <th
-                                      key={header.id}
-                                      className="text-left p-2 sm:p-3 text-xs sm:text-sm font-semibold text-gray-700"
-                                    >
-                                      {header.isPlaceholder ? null : (
-                                        <div>
-                                          {typeof header.column.columnDef.header === "function"
-                                            ? header.column.columnDef.header(header.getContext())
-                                            : header.column.columnDef.header}
-                                        </div>
-                                      )}
-                                    </th>
-                                  )),
-                                )}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {table.getRowModel().rows.map((row, index) => (
-                                <tr
-                                  key={row.id}
-                                  className={`border-b border-orange-100 hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50 transition-all duration-200 ${index % 2 === 0 ? "bg-white" : "bg-orange-25"}`}
-                                >
-                                  {row.getVisibleCells().map((cell) => (
-                                    <td key={cell.id} className="p-2 sm:p-3 text-xs sm:text-sm">
-                                      {typeof cell.column.columnDef.cell === "function"
-                                        ? cell.column.columnDef.cell(cell.getContext())
-                                        : (cell.getValue() as React.ReactNode)}
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                      {table.getRowModel().rows.length === 0 && (
-                        <div className="text-center py-12 text-gray-500 bg-white rounded-lg border border-orange-200 mt-4">
-                          <div className="bg-gradient-to-r from-orange-100 to-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <Package className="w-8 h-8 text-orange-500" />
-                          </div>
-                          <p className="text-lg font-medium text-gray-700">No orders found</p>
-                          {globalFilter && (
-                            <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms or filters</p>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
             </div>
           </main>
         </div>
@@ -1322,14 +1320,12 @@ export default function OrdersAdminPage() {
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-auto">
           <DialogHeader>
             <DialogTitle>Payment Receipt</DialogTitle>
-            <DialogDescription>
-              Full size view of the payment receipt
-            </DialogDescription>
+            <DialogDescription>Full size view of the payment receipt</DialogDescription>
           </DialogHeader>
           {receiptImageUrl && (
             <div className="mt-4">
               <img
-                src={receiptImageUrl}
+                src={receiptImageUrl || "/placeholder.svg"}
                 alt="Payment Receipt Full Size"
                 className="w-full h-auto rounded-lg border-2 border-gray-300"
               />

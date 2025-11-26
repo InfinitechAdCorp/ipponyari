@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 
-export default function IzakayaLoader() {
+export default function IpponyariLoader() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -102,10 +102,10 @@ export default function IzakayaLoader() {
         {/* Brand text */}
         <div className="mb-10">
           <h1 className="text-6xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-400 to-red-500 mb-1 tracking-wider">
-            IZAKAYA
+            Ipponyari
           </h1>
           <h2 className="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-300 tracking-wider">
-            TORI ICHIZU
+            Japanese Restaurant
           </h2>
           <div className="h-1.5 w-32 bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 mx-auto mt-4 rounded-full shadow-lg"></div>
         </div>

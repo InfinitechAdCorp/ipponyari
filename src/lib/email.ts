@@ -272,7 +272,7 @@ export async function sendBookingStatusEmail({
             <div class="contact-info">
               <p>📧 Email: ph.toriichizu01@gmail.com </p>
               <p>📱 Phone: (02) 8362 0676 </p>
-              <p>🌐 Website: Izakayatoriichizu.com</p>
+              <p>🌐 Website: Ipponyaritoriichizu.com</p>
             </div>
             <p style="margin-top: 20px; font-size: 12px; color: #9ca3af;">
               This email was sent from an automated system. Please do not reply directly to this email.

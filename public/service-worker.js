@@ -1,4 +1,4 @@
-const CACHE_NAME = "izakaya-v1"
+const CACHE_NAME = "ipponyari-v1"
 const urlsToCache = ["/", "/login", "/offline.html"]
 
 // Install event - cache essential files

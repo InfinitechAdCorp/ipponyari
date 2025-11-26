@@ -17,13 +17,13 @@ export default function FloatingSocialMedia() {
     {
       name: "Facebook",
       icon: Facebook,
-      href: "https://www.facebook.com/p/Izakaya-Tori-Ichizu-Philippines-61577219897910/",
+      href: "https://www.facebook.com/p/Ipponyari-Tori-Ichizu-Philippines-61577219897910/",
       color: "hover:bg-[#1877F2]",
     },
     {
       name: "Instagram",
       icon: Instagram,
-      href: "https://instagram.com/izakayatoriichizu",
+      href: "https://instagram.com/Ipponyaritoriichizu",
       color: "hover:bg-[#E4405F]",
     },
     {

@@ -1,6 +1,6 @@
 "use client"
 
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarProvider } from "@/components/ui/sidebar"
 import type React from "react"
 
 import { AppSidebar } from "@/components/app-sidebar"
@@ -626,12 +626,12 @@ export default function UsersAdminPage() {
   if (loading) {
     return (
       <SidebarProvider defaultOpen={!isMobile}>
-        <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+        <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
           <AppSidebar />
           <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
             <div className="flex items-center justify-center min-h-screen w-full">
               <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-6 py-4 rounded-xl shadow-lg">
-                <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#dc143c]" />
                 <span className="text-gray-700 font-medium">Loading users...</span>
               </div>
             </div>
@@ -643,19 +643,12 @@ export default function UsersAdminPage() {
 
   return (
     <SidebarProvider defaultOpen={!isMobile}>
-      <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+      <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
         <AppSidebar />
         <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
-          {isMobile && (
-            <div className="sticky top-0 z-50 flex h-12 items-center gap-2 border-b bg-white/90 backdrop-blur-sm px-4 md:hidden shadow-sm">
-              <SidebarTrigger className="-ml-1" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                Users
-              </span>
-            </div>
-          )}
-          <main className="flex-1 overflow-auto p-3 sm:p-4 md:p-6">
-            <div className="max-w-full space-y-4 sm:space-y-6">
+          <div className="p-4 md:p-8 w-full">
+            {/* Header */}
+            <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#dc143c] to-[#b91c1c] p-6 md:p-8 mb-8 shadow-xl">
               <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
                 <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100">
                   <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
@@ -742,7 +735,9 @@ export default function UsersAdminPage() {
                             <UsersIcon className="w-8 h-8 text-orange-500" />
                           </div>
                           <p className="text-lg font-medium text-gray-700">No users found</p>
-                          {globalFilter && <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms</p>}
+                          {globalFilter && (
+                            <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms</p>
+                          )}
                         </div>
                       )}
                     </div>
@@ -750,221 +745,223 @@ export default function UsersAdminPage() {
                 </CardContent>
               </Card>
             </div>
-          </main>
+          </div>
         </div>
-      </div>
 
-      <Dialog open={showOrdersDialog} onOpenChange={setShowOrdersDialog}>
-        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Orders for {selectedUser?.name}</DialogTitle>
-            <DialogDescription>View all orders placed by this customer</DialogDescription>
-          </DialogHeader>
-          <div className="mt-4">
-            {loadingOrders ? (
-              <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
-                <span className="ml-2 text-gray-600">Loading orders...</span>
-              </div>
-            ) : userOrders.length === 0 ? (
-              <div className="text-center py-8 text-gray-500">
-                <ShoppingBag className="w-12 h-12 mx-auto mb-2 text-gray-400" />
-                <p>No orders found for this user</p>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {userOrders.map((order) => (
-                  <Card key={order.id} className="border-orange-200">
-                    <CardContent className="p-4">
-                      <div className="flex items-start justify-between mb-3">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-2">
-                            <p className="font-semibold text-lg">Order #{order.order_number}</p>
-                            <Badge
-                              variant={
-                                order.status === "delivered"
-                                  ? "default"
-                                  : order.status === "cancelled"
-                                    ? "destructive"
-                                    : "outline"
-                              }
-                            >
-                              {order.status}
+        <Dialog open={showOrdersDialog} onOpenChange={setShowOrdersDialog}>
+          <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Orders for {selectedUser?.name}</DialogTitle>
+              <DialogDescription>View all orders placed by this customer</DialogDescription>
+            </DialogHeader>
+            <div className="mt-4">
+              {loadingOrders ? (
+                <div className="flex items-center justify-center py-8">
+                  <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
+                  <span className="ml-2 text-gray-600">Loading orders...</span>
+                </div>
+              ) : userOrders.length === 0 ? (
+                <div className="text-center py-8 text-gray-500">
+                  <ShoppingBag className="w-12 h-12 mx-auto mb-2 text-gray-400" />
+                  <p>No orders found for this user</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {userOrders.map((order) => (
+                    <Card key={order.id} className="border-orange-200">
+                      <CardContent className="p-4">
+                        <div className="flex items-start justify-between mb-3">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-2">
+                              <p className="font-semibold text-lg">Order #{order.order_number}</p>
+                              <Badge
+                                variant={
+                                  order.status === "delivered"
+                                    ? "default"
+                                    : order.status === "cancelled"
+                                      ? "destructive"
+                                      : "outline"
+                                }
+                              >
+                                {order.status}
+                              </Badge>
+                            </div>
+                            <div className="space-y-1 text-sm text-gray-600">
+                              <div className="flex items-center gap-2">
+                                <MapPin className="w-4 h-4" />
+                                <p>{order.delivery_address}</p>
+                              </div>
+                              {order.delivery_city && (
+                                <p className="ml-6 text-xs">
+                                  {order.delivery_city}, {order.delivery_zip_code}
+                                </p>
+                              )}
+                              <div className="flex items-center gap-2">
+                                <Phone className="w-4 h-4" />
+                                <p>{order.customer_phone}</p>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <Calendar className="w-4 h-4" />
+                                <p className="text-xs">
+                                  {new Date(order.created_at).toLocaleDateString("en-US", {
+                                    month: "long",
+                                    day: "2-digit",
+                                    year: "numeric",
+                                    hour: "2-digit",
+                                    minute: "2-digit",
+                                  })}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <p className="font-bold text-xl text-orange-600">₱{order.total_amount.toFixed(2)}</p>
+                            <p className="text-xs text-gray-500 mt-1">Subtotal: ₱{order.subtotal.toFixed(2)}</p>
+                            <p className="text-xs text-gray-500">Delivery: ₱{order.delivery_fee.toFixed(2)}</p>
+                            <Badge variant="outline" className="mt-2 text-xs">
+                              {order.payment_method}
                             </Badge>
                           </div>
-                          <div className="space-y-1 text-sm text-gray-600">
-                            <div className="flex items-center gap-2">
-                              <MapPin className="w-4 h-4" />
-                              <p>{order.delivery_address}</p>
-                            </div>
-                            {order.delivery_city && (
-                              <p className="ml-6 text-xs">
-                                {order.delivery_city}, {order.delivery_zip_code}
-                              </p>
-                            )}
-                            <div className="flex items-center gap-2">
-                              <Phone className="w-4 h-4" />
-                              <p>{order.customer_phone}</p>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <Calendar className="w-4 h-4" />
-                              <p className="text-xs">
-                                {new Date(order.created_at).toLocaleDateString("en-US", {
-                                  month: "long",
-                                  day: "2-digit",
-                                  year: "numeric",
-                                  hour: "2-digit",
-                                  minute: "2-digit",
-                                })}
-                              </p>
-                            </div>
-                          </div>
                         </div>
-                        <div className="text-right">
-                          <p className="font-bold text-xl text-orange-600">₱{order.total_amount.toFixed(2)}</p>
-                          <p className="text-xs text-gray-500 mt-1">Subtotal: ₱{order.subtotal.toFixed(2)}</p>
-                          <p className="text-xs text-gray-500">Delivery: ₱{order.delivery_fee.toFixed(2)}</p>
-                          <Badge variant="outline" className="mt-2 text-xs">
-                            {order.payment_method}
-                          </Badge>
-                        </div>
-                      </div>
 
-                      {order.items && order.items.length > 0 && (
-                        <div className="mt-4 pt-4 border-t border-orange-100">
-                          <p className="text-sm font-semibold mb-2 text-gray-700">Order Items ({order.items.length})</p>
-                          <div className="space-y-2">
-                            {order.items.map((item, index) => (
-                              <div key={index} className="flex items-center gap-3 text-sm bg-orange-50 p-2 rounded">
-                                <div className="flex-1">
-                                  <p className="font-medium">{item.name}</p>
-                                  <p className="text-xs text-gray-600">{item.description}</p>
-                                  <div className="flex gap-1 mt-1">
-                                    <Badge variant="outline" className="text-xs">
-                                      {item.category}
-                                    </Badge>
-                                    {item.is_spicy && (
-                                      <Badge variant="destructive" className="text-xs">
-                                        Spicy
+                        {order.items && order.items.length > 0 && (
+                          <div className="mt-4 pt-4 border-t border-orange-100">
+                            <p className="text-sm font-semibold mb-2 text-gray-700">
+                              Order Items ({order.items.length})
+                            </p>
+                            <div className="space-y-2">
+                              {order.items.map((item, index) => (
+                                <div key={index} className="flex items-center gap-3 text-sm bg-orange-50 p-2 rounded">
+                                  <div className="flex-1">
+                                    <p className="font-medium">{item.name}</p>
+                                    <p className="text-xs text-gray-600">{item.description}</p>
+                                    <div className="flex gap-1 mt-1">
+                                      <Badge variant="outline" className="text-xs">
+                                        {item.category}
                                       </Badge>
-                                    )}
-                                    {item.is_vegetarian && (
-                                      <Badge variant="secondary" className="text-xs bg-green-100 text-green-800">
-                                        Veg
-                                      </Badge>
-                                    )}
+                                      {item.is_spicy && (
+                                        <Badge variant="destructive" className="text-xs">
+                                          Spicy
+                                        </Badge>
+                                      )}
+                                      {item.is_vegetarian && (
+                                        <Badge variant="secondary" className="text-xs bg-green-100 text-green-800">
+                                          Veg
+                                        </Badge>
+                                      )}
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <p className="font-medium">₱{item.price.toFixed(2)}</p>
+                                    <p className="text-xs text-gray-500">Qty: {item.quantity}</p>
+                                    <p className="font-semibold text-orange-600">
+                                      ₱{(item.price * item.quantity).toFixed(2)}
+                                    </p>
                                   </div>
                                 </div>
-                                <div className="text-right">
-                                  <p className="font-medium">₱{item.price.toFixed(2)}</p>
-                                  <p className="text-xs text-gray-500">Qty: {item.quantity}</p>
-                                  <p className="font-semibold text-orange-600">
-                                    ₱{(item.price * item.quantity).toFixed(2)}
-                                  </p>
-                                </div>
-                              </div>
-                            ))}
+                              ))}
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        )}
 
-                      {order.notes && (
-                        <div className="mt-4 pt-4 border-t border-orange-100">
-                          <p className="text-sm font-semibold mb-1 text-gray-700">Special Notes:</p>
-                          <p className="text-sm text-gray-600 bg-yellow-50 p-2 rounded">{order.notes}</p>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                ))}
+                        {order.notes && (
+                          <div className="mt-4 pt-4 border-t border-orange-100">
+                            <p className="text-sm font-semibold mb-1 text-gray-700">Special Notes:</p>
+                            <p className="text-sm text-gray-600 bg-yellow-50 p-2 rounded">{order.notes}</p>
+                          </div>
+                        )}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={showEmailDialog} onOpenChange={setShowEmailDialog}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Send Email to {selectedUser?.name}</DialogTitle>
+              <DialogDescription>Compose and send an email to this customer</DialogDescription>
+            </DialogHeader>
+            <div className="space-y-4 mt-4">
+              <div>
+                <Label htmlFor="email-to">To</Label>
+                <Input id="email-to" value={selectedUser?.email || ""} disabled className="mt-1" />
               </div>
-            )}
-          </div>
-        </DialogContent>
-      </Dialog>
+              <div>
+                <Label htmlFor="email-subject">Subject</Label>
+                <Input
+                  id="email-subject"
+                  placeholder="Enter email subject"
+                  value={emailSubject}
+                  onChange={(e) => setEmailSubject(e.target.value)}
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="email-message">Message</Label>
+                <Textarea
+                  id="email-message"
+                  placeholder="Enter your message"
+                  value={emailMessage}
+                  onChange={(e) => setEmailMessage(e.target.value)}
+                  className="mt-1 min-h-[150px]"
+                />
+              </div>
+            </div>
+            <DialogFooter className="mt-4">
+              <Button variant="outline" onClick={() => setShowEmailDialog(false)} disabled={sendingEmail}>
+                Cancel
+              </Button>
+              <Button onClick={sendEmail} disabled={sendingEmail || !emailSubject || !emailMessage}>
+                {sendingEmail ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="mr-2 h-4 w-4" />
+                    Send Email
+                  </>
+                )}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
 
-      <Dialog open={showEmailDialog} onOpenChange={setShowEmailDialog}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Send Email to {selectedUser?.name}</DialogTitle>
-            <DialogDescription>Compose and send an email to this customer</DialogDescription>
-          </DialogHeader>
-          <div className="space-y-4 mt-4">
-            <div>
-              <Label htmlFor="email-to">To</Label>
-              <Input id="email-to" value={selectedUser?.email || ""} disabled className="mt-1" />
-            </div>
-            <div>
-              <Label htmlFor="email-subject">Subject</Label>
-              <Input
-                id="email-subject"
-                placeholder="Enter email subject"
-                value={emailSubject}
-                onChange={(e) => setEmailSubject(e.target.value)}
-                className="mt-1"
-              />
-            </div>
-            <div>
-              <Label htmlFor="email-message">Message</Label>
-              <Textarea
-                id="email-message"
-                placeholder="Enter your message"
-                value={emailMessage}
-                onChange={(e) => setEmailMessage(e.target.value)}
-                className="mt-1 min-h-[150px]"
-              />
-            </div>
-          </div>
-          <DialogFooter className="mt-4">
-            <Button variant="outline" onClick={() => setShowEmailDialog(false)} disabled={sendingEmail}>
-              Cancel
-            </Button>
-            <Button onClick={sendEmail} disabled={sendingEmail || !emailSubject || !emailMessage}>
-              {sendingEmail ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Sending...
-                </>
-              ) : (
-                <>
-                  <Send className="mr-2 h-4 w-4" />
-                  Send Email
-                </>
-              )}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-
-      <AlertDialog open={showDeactivateDialog} onOpenChange={setShowDeactivateDialog}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This will deactivate the user account for <strong>{userToDeactivate?.name}</strong>. The user will no
-              longer be able to access their account, but their data will be preserved. You can reactivate this user
-              later if needed.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={deactivatingUser}>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={deactivateUser}
-              disabled={deactivatingUser}
-              className="bg-red-600 hover:bg-red-700"
-            >
-              {deactivatingUser ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Deactivating...
-                </>
-              ) : (
-                "Deactivate User"
-              )}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        <AlertDialog open={showDeactivateDialog} onOpenChange={setShowDeactivateDialog}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will deactivate the user account for <strong>{userToDeactivate?.name}</strong>. The user will no
+                longer be able to access their account, but their data will be preserved. You can reactivate this user
+                later if needed.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={deactivatingUser}>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={deactivateUser}
+                disabled={deactivatingUser}
+                className="bg-red-600 hover:bg-red-700"
+              >
+                {deactivatingUser ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Deactivating...
+                  </>
+                ) : (
+                  "Deactivate User"
+                )}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      </div>
     </SidebarProvider>
   )
 }

@@ -146,11 +146,11 @@ const Header = () => {
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 group flex-shrink-0">
             <div className="relative w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg overflow-hidden shadow-md group-hover:shadow-lg transition-all duration-300 group-hover:scale-105">
-              <Image src="/logo.png" alt="Izakaya Tori Ichizu Logo" fill className="object-contain" />
+              <Image src="/logo.png" alt="Ipponyari Japanese Restaurant Logo" fill className="object-contain" />
             </div>
             <div className="flex flex-col hidden sm:flex">
-              <span className="text-lg sm:text-base md:text-lg font-bold text-gray-800 leading-tight">Izakaya </span>
-              <span className="text-md text-orange-600 font-medium -mt-0.5">Tori Ichizu</span>
+              <span className="text-lg sm:text-base md:text-lg font-bold text-gray-800 leading-tight">Ipponyari </span>
+              <span className="text-md text-orange-600 font-medium -mt-0.5">Japanese Restaurant</span>
             </div>
           </Link>
 
@@ -312,11 +312,11 @@ const Header = () => {
                   {/* Mobile Menu Header */}
                   <div className="flex items-center space-x-3 p-4 border-b border-gray-100">
                     <div className="relative w-10 h-10 rounded-lg overflow-hidden shadow-md flex-shrink-0">
-                      <Image src="/logo.png" alt="Izakaya Logo" fill className="object-contain" />
+                      <Image src="/logo.png" alt="Ipponyari Logo" fill className="object-contain" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h2 className="font-bold text-gray-800 text-sm">Izakaya Tori Ichizu</h2>
-                      <p className="text-xs text-orange-600">Japanese Izakaya</p>
+                      <h2 className="font-bold text-gray-800 text-sm">Ipponyari Japanese Restaurant</h2>
+                      <p className="text-xs text-orange-600">Japanese Ipponyari</p>
                     </div>
                   </div>
 

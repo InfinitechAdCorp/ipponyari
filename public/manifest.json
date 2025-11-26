@@ -20,8 +20,8 @@
   "display": "standalone",
   "dir": "auto",
   "lang": "en-US",
-  "name": "Izakaya Admin Panel",
-  "short_name": "IzakayaAdmin",
+  "name": "ipponyari Admin Panel",
+  "short_name": "ipponyari",
   "start_url": "/",
   "scope": "/"
 }

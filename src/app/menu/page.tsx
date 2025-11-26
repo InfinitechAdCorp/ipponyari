@@ -74,8 +74,8 @@ export default function MenuPage() {
     <div className="min-h-screen bg-gradient-to-br from-black via-orange-900 to-yellow-900 p-4">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">Izakaya Menu</h1>
-          <p className="text-yellow-200 text-lg md:text-xl">Authentic Japanese izakaya flavors delivered fresh</p>
+          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">Ipponyari Menu</h1>
+          <p className="text-yellow-200 text-lg md:text-xl">Authentic Japanese Ipponyari flavors delivered fresh</p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-2 mb-8">

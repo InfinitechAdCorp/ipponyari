@@ -19,10 +19,10 @@ const Footer = () => {
           {/* Logo + Description */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <span className="text-xl font-bold text-orange-400">Izakaya Tori Ichizu</span>
+              <span className="text-xl font-bold text-orange-400">Ipponyari Japanese Restaurant</span>
             </div>
             <p className="text-white/80 text-sm">
-              Authentic Japanese izakaya cuisine with traditional recipes. Experience the flavors of Japan in a warm,
+              Authentic Japanese Ipponyari cuisine with traditional recipes. Experience the flavors of Japan in a warm,
               welcoming atmosphere.
             </p>
           </div>
@@ -95,7 +95,7 @@ const Footer = () => {
         {/* Footer Bottom */}
         <div className="border-t border-white/20 mt-8 pt-8 text-center">
           <p className="text-white/60 text-sm">
-            © 2025 Izakaya Tori Ichizu. All rights reserved.
+            © 2025 Ipponyari Japanese Restaurant. All rights reserved.
           </p>
         </div>
       </div>

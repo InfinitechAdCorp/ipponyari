@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Heart, Users, Award, Flame } from "lucide-react"
 
-export default function IzakayaHero() {
+export default function IpponyariHero() {
   return (
     <section className="relative py-20 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-orange-50 via-yellow-50 to-white">
@@ -18,25 +18,25 @@ export default function IzakayaHero() {
           <div className="space-y-8">
             <div className="flex items-center gap-3 mb-4">
               <span className="text-3xl">🇯🇵</span>
-              <span className="text-lg font-medium text-orange-600 tracking-wide">AUTHENTIC JAPANESE IZAKAYA</span>
+              <span className="text-lg font-medium text-orange-600 tracking-wide">AUTHENTIC JAPANESE Ipponyari</span>
             </div>
 
             <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
               Welcome to <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-yellow-500 to-orange-500">
-                Izakaya Tori Ichizu
+                Ipponyari Japanese Restaurant
               </span>
             </h1>
 
             <p className="text-xl text-gray-700 leading-relaxed">
               Experience the heart of Japan in every bite! Our master chefs bring you
-              <span className="font-semibold text-orange-600"> authentic flavors</span> from Tokyo's vibrant izakayas to
+              <span className="font-semibold text-orange-600"> authentic flavors</span> from Tokyo's vibrant Ipponyaris to
               your table. From sizzling yakitori to comforting ramen, every dish is crafted with love and tradition.
             </p>
 
             <p className="text-lg text-gray-600 leading-relaxed">
               🍗 <span className="font-medium">Itadakimasu!</span> Join our family and discover why we're the most
-              beloved Japanese izakaya in town. Fresh ingredients, traditional recipes, and that special Japanese
+              beloved Japanese Ipponyari in town. Fresh ingredients, traditional recipes, and that special Japanese
               hospitality await you!
             </p>
 
@@ -97,7 +97,7 @@ export default function IzakayaHero() {
                   <Award className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="font-bold text-lg mb-2 text-gray-800">Award Winning</h3>
-                <p className="text-sm text-gray-600">Best Japanese izakaya 3 years running</p>
+                <p className="text-sm text-gray-600">Best Japanese Ipponyari 3 years running</p>
               </CardContent>
             </Card>
           </div>

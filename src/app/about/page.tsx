@@ -20,11 +20,11 @@ const About = () => {
           <h1 className="text-4xl md:text-5xl font-bold mb-6">
           
             <span className="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
-              About Izakaya Tori Ichizu
+              About Ipponyari 
             </span>
           </h1>
           <p className="text-xl text-yellow-200/80 max-w-3xl mx-auto leading-relaxed">
-            Welcome to Izakaya Tori Ichizu, where authentic Japanese flavors meet modern dining. Our passion for
+            Welcome to Ipponyari, where authentic Japanese flavors meet modern dining. Our passion for
             Japanese cuisine drives us to bring you the most delicious and traditional dishes with a contemporary twist.
           </p>
         </div>
@@ -36,14 +36,14 @@ const About = () => {
             </h2>
             <div className="space-y-4 text-lg text-yellow-200/80 leading-relaxed">
               <p>
-                Founded in 2018, Izakaya Tori Ichizu began as a small family dream to share the authentic flavors of
+                Founded in 2018, ipponyari Japanese Restaurant began as a small family dream to share the authentic flavors of
                 Japan with our community. What started as a humble kitchen has grown into a beloved dining destination
                 for Japanese food enthusiasts.
               </p>
               <p>
-                Our name "Tori Ichizu" represents the essence of chicken and unity in Japanese culture - the warm,
+                Our name "Japanese Restaurant" represents the essence of chicken and unity in Japanese culture - the warm,
                 welcoming feeling we want every guest to experience, like being invited into a traditional Japanese
-                izakaya where food is prepared with love and served with pride.
+                ipponyari where food is prepared with love and served with pride.
               </p>
               <p>
                 Every dish on our menu tells a story of Japanese culinary heritage, passed down through generations and

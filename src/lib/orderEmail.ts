@@ -130,7 +130,7 @@ const getOrderEmailTemplate = (status: string, data: OrderEmailData): { subject:
     <body>
       <div class="container">
         <div class="header">
-          <h1 style="margin: 0; font-size: 28px;">Izakaya Tori Ichizu</h1>
+          <h1 style="margin: 0; font-size: 28px;">Ipponyari Japanese Restaurant</h1>
           <p style="margin: 10px 0 0 0; opacity: 0.9;">Order Update Notification</p>
         </div>
         
@@ -211,12 +211,12 @@ const getOrderEmailTemplate = (status: string, data: OrderEmailData): { subject:
         </div>
         
         <div class="footer">
-          <p>Thank you for choosing Izakaya Tori Ichizu!</p>
+          <p>Thank you for choosing Ipponyari Japanese Restaurant!</p>
           <p style="font-size: 12px; margin-top: 10px;">
             This is an automated message. Please do not reply to this email.
           </p>
           <p style="font-size: 12px;">
-            © ${new Date().getFullYear()} Izakaya Tori Ichizu. All rights reserved.
+            © ${new Date().getFullYear()} Ipponyari Japanese Restaurant. All rights reserved.
           </p>
         </div>
       </div>
@@ -243,7 +243,7 @@ export async function sendOrderStatusEmail(
     const { subject, html } = getOrderEmailTemplate(orderStatus, orderData);
 
     const mailOptions = {
-      from: `"Izakaya Tori Ichizu" <${process.env.SMTP_FROM}>`,
+      from: `"Ipponyari Japanese Restaurant" <${process.env.SMTP_FROM}>`,
       to: orderData.customerEmail,
       subject,
       html,
@@ -256,7 +256,7 @@ export async function sendOrderStatusEmail(
     if (['pending', 'cancelled'].includes(orderStatus)) {
       console.log('[OrderEmail] Sending admin notification...');
       await transporter.sendMail({
-        from: `"Izakaya Tori Ichizu" <${process.env.SMTP_FROM}>`,
+        from: `"Ipponyari Japanese Restaurant" <${process.env.SMTP_FROM}>`,
         to: process.env.ADMIN_EMAIL,
         subject: `[Admin] Order #${orderData.orderNumber} - ${orderStatus.toUpperCase()}`,
         html: `

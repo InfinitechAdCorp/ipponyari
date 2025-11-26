@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 
-export default function IzakayaLoader() {
+export default function IpponyariLoader() {
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -156,9 +156,9 @@ export default function IzakayaLoader() {
           </div>
 
           <h1 className="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-800 via-orange-700 to-yellow-600 animate-pulse drop-shadow-2xl tracking-wider">
-            TORI ICHIZU
+            Japanese Restaurant
           </h1>
-          <p className="text-xl text-gray-700 mt-3 font-serif tracking-widest">Japanese Izakaya</p>
+          <p className="text-xl text-gray-700 mt-3 font-serif tracking-widest">Japanese Ipponyari</p>
         </div>
 
         {/* Animated dots */}

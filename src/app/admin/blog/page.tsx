@@ -5,14 +5,22 @@ import type React from "react"
 import { AppSidebar } from "@/components/app-sidebar"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
-import { Trash2, Edit, Plus, X, Play, Eye, Search, ArrowUpDown, Loader2, Upload, MoreHorizontal } from "lucide-react"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from "@/components/ui/dialog"
+import { Trash2, Edit, Plus, Play, Eye, Search, ArrowUpDown, Loader2, Upload, MoreHorizontal } from "lucide-react"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,7 +40,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import {
   type ColumnDef,
   type ColumnFiltersState,
@@ -69,7 +76,7 @@ const scrollbarStyles = `
   /* Firefox scrollbar */
   scrollbar-width: thin;
   scrollbar-color: #9ca3af #f3f4f6;
-`;
+`
 
 interface BlogPost {
   id: number
@@ -272,7 +279,13 @@ export default function BlogPostsAdmin() {
           aria-label="Select all"
         />
       ),
-      cell: ({ row }) => <Checkbox checked={row.getIsSelected()} onCheckedChange={(value) => row.toggleSelected(!!value)} aria-label="Select row" />,
+      cell: ({ row }) => (
+        <Checkbox
+          checked={row.getIsSelected()}
+          onCheckedChange={(value) => row.toggleSelected(!!value)}
+          aria-label="Select row"
+        />
+      ),
       enableSorting: false,
       enableHiding: false,
     },
@@ -283,7 +296,11 @@ export default function BlogPostsAdmin() {
         <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg overflow-hidden flex-shrink-0 relative">
           {row.original.thumbnail_url ? (
             <>
-              <img src={`${API_URL}${row.original.thumbnail_url}`} alt={row.original.title} className="object-cover w-full h-full" />
+              <img
+                src={`${API_URL}${row.original.thumbnail_url}`}
+                alt={row.original.title}
+                className="object-cover w-full h-full"
+              />
               {row.original.video_url && (
                 <div className="absolute inset-0 flex items-center justify-center bg-black/40">
                   <Play className="w-4 h-4 text-white" />
@@ -301,7 +318,11 @@ export default function BlogPostsAdmin() {
     {
       accessorKey: "title",
       header: ({ column }) => (
-        <Button variant="ghost" onClick={() => column.toggleSorting(column.getIsSorted() === "asc")} className="p-0 h-auto font-normal">
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          className="p-0 h-auto font-normal"
+        >
           Title
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
@@ -330,7 +351,9 @@ export default function BlogPostsAdmin() {
     {
       accessorKey: "excerpt",
       header: "Excerpt",
-      cell: ({ row }) => <div className="text-sm text-gray-600 max-w-xs hidden md:block">{truncateText(row.original.excerpt, 60)}</div>,
+      cell: ({ row }) => (
+        <div className="text-sm text-gray-600 max-w-xs hidden md:block">{truncateText(row.original.excerpt, 60)}</div>
+      ),
     },
     {
       accessorKey: "created_at",
@@ -363,17 +386,22 @@ export default function BlogPostsAdmin() {
           <div className="flex items-center gap-1">
             <Dialog>
               <DialogTrigger asChild>
-                <Button variant="ghost" size="sm" onClick={() => setSelectedPost(post)} className="h-8 w-8 p-0 sm:h-auto sm:w-auto sm:px-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setSelectedPost(post)}
+                  className="h-8 w-8 p-0 sm:h-auto sm:w-auto sm:px-2"
+                >
                   <Eye className="h-4 w-4" />
                   <span className="ml-1 sr-only sm:not-sr-only hidden sm:inline">View</span>
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[100vh] max-h-[90vh] md:max-w-[700px] overflow-y-hidden bg-gradient-to-br from-orange-50 to-red-50">
+              <DialogContent className="sm:max-w-[100vh] max-h-[90vh] md:max-w-[700px] overflow-y-hidden bg-gradient-to-br from-red-50 to-rose-50">
                 {selectedPost && (
                   <>
-                    <DialogHeader className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-4 -m-6 mb-4 rounded-t-lg">
+                    <DialogHeader className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white p-4 -m-6 mb-4 rounded-t-lg">
                       <DialogTitle className="text-xl font-bold">{selectedPost.title}</DialogTitle>
-                      <DialogDescription className="text-orange-100">
+                      <DialogDescription className="text-red-100">
                         By {selectedPost.author} • {new Date(selectedPost.created_at).toLocaleDateString()}
                       </DialogDescription>
                     </DialogHeader>
@@ -393,16 +421,20 @@ export default function BlogPostsAdmin() {
                       )}
                       {!selectedPost.video_url && selectedPost.thumbnail_url && (
                         <div className="mr-2 rounded-lg overflow-hidden">
-                          <img src={`${API_URL}${selectedPost.thumbnail_url}`} alt={selectedPost.title} className="w-full object-cover" />
+                          <img
+                            src={`${API_URL}${selectedPost.thumbnail_url}`}
+                            alt={selectedPost.title}
+                            className="w-full object-cover"
+                          />
                         </div>
                       )}
-                        <div className="gap-4 p-4 mr-2 rounded-lg bg-white/70 backdrop-blur-sm shadow-sm">
-                          <Label className="text-sm font-medium text-gray-500">Excerpt</Label>
-                          <p className="text-sm mt-1 p-3 rounded-md">{selectedPost.excerpt}</p>
-                        </div>
-                        <div className="gap-4 p-4 mr-2 rounded-lg bg-white/70 backdrop-blur-sm shadow-sm">
-                          <Label className="text-sm font-medium text-gray-500">Content</Label>
-                          <p className="text-sm mt-1 p-3 rounded-md whitespace-pre-wrap">{selectedPost.content}</p>
+                      <div className="gap-4 p-4 mr-2 rounded-lg bg-white/70 backdrop-blur-sm shadow-sm">
+                        <Label className="text-sm font-medium text-gray-500">Excerpt</Label>
+                        <p className="text-sm mt-1 p-3 rounded-md">{selectedPost.excerpt}</p>
+                      </div>
+                      <div className="gap-4 p-4 mr-2 rounded-lg bg-white/70 backdrop-blur-sm shadow-sm">
+                        <Label className="text-sm font-medium text-gray-500">Content</Label>
+                        <p className="text-sm mt-1 p-3 rounded-md whitespace-pre-wrap">{selectedPost.content}</p>
                       </div>
                     </div>
                   </>
@@ -433,7 +465,8 @@ export default function BlogPostsAdmin() {
                     <AlertDialogHeader>
                       <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                       <AlertDialogDescription>
-                        This action cannot be undone. This will permanently delete the blog post "{post.title}" and remove it from the system.
+                        This action cannot be undone. This will permanently delete the blog post "{post.title}" and
+                        remove it from the system.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -491,18 +524,18 @@ export default function BlogPostsAdmin() {
   }, [itemsPerPage, globalFilter])
 
   const handleItemsPerPageChange = (value: string) => {
-    setItemsPerPage(value === "all" ? -1 : parseInt(value))
+    setItemsPerPage(value === "all" ? -1 : Number.parseInt(value))
   }
 
   if (loading) {
     return (
       <SidebarProvider defaultOpen={!isMobile}>
-        <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+        <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
           <AppSidebar />
           <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
             <div className="flex items-center justify-center min-h-screen w-full">
               <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-6 py-4 rounded-xl shadow-lg">
-                <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#dc143c]" />
                 <span className="text-gray-700 font-medium">Loading blog posts...</span>
               </div>
             </div>
@@ -514,29 +547,32 @@ export default function BlogPostsAdmin() {
 
   return (
     <SidebarProvider defaultOpen={!isMobile}>
-      <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+      <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
         <AppSidebar />
         <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
           {isMobile && (
             <div className="sticky top-0 z-50 flex h-12 items-center gap-2 border-b bg-white/90 backdrop-blur-sm px-4 md:hidden shadow-sm">
               <SidebarTrigger className="-ml-1" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">Blog Posts</span>
+              <span className="text-sm font-semibold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
+                Blog Posts
+              </span>
             </div>
           )}
           <main className="flex-1 overflow-auto p-3 sm:p-4 md:p-6">
             <div className="w-full space-y-4 sm:space-y-6">
               <div className="justify-between space-y-4">
-                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
+                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-red-100 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
                   <div className="space-y-1">
-                  <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                    Blog Post Management
-                  </h1>
-                  <p className="text-sm sm:text-base text-gray-600 mt-1">Manage and create your blog content</p>
+                    <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
+                      Blog Post Management
+                    </h1>
+                    <p className="text-sm sm:text-base text-gray-600 mt-1">Manage and create your blog content</p>
+                  </div>
                 </div>
               </div>
 
-              <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-orange-100 overflow-hidden p-0">
-                <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white">
+              <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-red-100 overflow-hidden p-0">
+                <div className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white">
                   <div className="flex flex-col gap-4 p-4">
                     <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
                       <div className={`${!isMobile && "max-w-sm"} relative flex-1`}>
@@ -561,10 +597,12 @@ export default function BlogPostsAdmin() {
                             <span className="sm:hidden">Add</span>
                           </Button>
                         </DialogTrigger>
-                        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto bg-gradient-to-br from-orange-50 to-red-50">
-                          <DialogHeader className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-6 -m-6 mb-4 rounded-t-lg">
-                            <DialogTitle className="text-xl font-bold">{editingId ? "Edit Post" : "Create New Post"}</DialogTitle>
-                            <DialogDescription className="text-orange-100">
+                        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto bg-gradient-to-br from-red-50 to-rose-50">
+                          <DialogHeader className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white p-6 -m-6 mb-4 rounded-t-lg">
+                            <DialogTitle className="text-xl font-bold">
+                              {editingId ? "Edit Post" : "Create New Post"}
+                            </DialogTitle>
+                            <DialogDescription className="text-red-100">
                               {editingId ? "Update post details" : "Create a new post for your customers"}
                             </DialogDescription>
                           </DialogHeader>
@@ -657,8 +695,8 @@ export default function BlogPostsAdmin() {
                                       {formData.video
                                         ? formData.video.name
                                         : videoPreview
-                                        ? "Current video - click to change"
-                                        : "Click to upload video"}
+                                          ? "Current video - click to change"
+                                          : "Click to upload video"}
                                     </p>
                                     <p className="text-xs text-gray-500 mt-1">MP4, WebM, OGG up to 100MB</p>
                                   </label>
@@ -696,15 +734,19 @@ export default function BlogPostsAdmin() {
                                       {formData.thumbnail
                                         ? formData.thumbnail.name
                                         : thumbnailPreview
-                                        ? "Current thumbnail - click to change"
-                                        : "Click to upload thumbnail"}
+                                          ? "Current thumbnail - click to change"
+                                          : "Click to upload thumbnail"}
                                     </p>
                                     <p className="text-xs text-gray-500 mt-1">PNG, JPG, GIF up to 10MB</p>
                                   </label>
                                 </div>
                                 {thumbnailPreview && (
                                   <div className="mt-3 rounded-lg overflow-hidden h-40">
-                                    <img src={thumbnailPreview} alt="Thumbnail preview" className="w-full h-full object-cover" />
+                                    <img
+                                      src={thumbnailPreview || "/placeholder.svg"}
+                                      alt="Thumbnail preview"
+                                      className="w-full h-full object-cover"
+                                    />
                                   </div>
                                 )}
                               </div>
@@ -756,8 +798,14 @@ export default function BlogPostsAdmin() {
                         <Label htmlFor="items-per-page" className="text-sm text-gray-600 whitespace-nowrap">
                           Items per page:
                         </Label>
-                        <Select value={itemsPerPage === -1 ? "all" : itemsPerPage.toString()} onValueChange={handleItemsPerPageChange}>
-                          <SelectTrigger id="items-per-page" className="w-[100px] border-orange-200 focus:border-orange-400 focus:ring-orange-400">
+                        <Select
+                          value={itemsPerPage === -1 ? "all" : itemsPerPage.toString()}
+                          onValueChange={handleItemsPerPageChange}
+                        >
+                          <SelectTrigger
+                            id="items-per-page"
+                            className="w-[100px] border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                          >
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -778,7 +826,10 @@ export default function BlogPostsAdmin() {
                               <tr className="border-b border-orange-200">
                                 {table.getHeaderGroups().map((headerGroup) =>
                                   headerGroup.headers.map((header) => (
-                                    <th key={header.id} className="text-left p-3 sm:p-4 text-sm font-semibold text-gray-700 tracking-wide">
+                                    <th
+                                      key={header.id}
+                                      className="text-left p-3 sm:p-4 text-sm font-semibold text-gray-700 tracking-wide"
+                                    >
                                       {header.isPlaceholder ? null : (
                                         <div className="flex items-center gap-2">
                                           {typeof header.column.columnDef.header === "function"
@@ -818,7 +869,9 @@ export default function BlogPostsAdmin() {
                             <Search className="w-8 h-8 text-orange-500" />
                           </div>
                           <p className="text-lg font-medium text-gray-700">No blog posts found</p>
-                          {globalFilter && <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms</p>}
+                          {globalFilter && (
+                            <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms</p>
+                          )}
                         </div>
                       )}
 
@@ -871,7 +924,6 @@ export default function BlogPostsAdmin() {
                   </div>
                 </CardContent>
               </Card>
-              </div>
             </div>
           </main>
         </div>

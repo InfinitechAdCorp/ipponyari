@@ -18,25 +18,25 @@ export default function HomePreview() {
           {/* Text Section */}
           <div className="space-y-8">
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-lg font-medium text-orange-700 tracking-wide">AUTHENTIC JAPANESE IZAKAYA</span>
+              <span className="text-lg font-medium text-orange-700 tracking-wide">AUTHENTIC JAPANESE Ipponyari</span>
             </div>
 
             <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-700 via-orange-600 to-yellow-600">
-                Izakaya Tori Ichizu
+                Ipponyari Japanese Restaurant
               </span>
             </h1>
 
             <p className="text-xl text-gray-700 leading-relaxed">
               Experience the warmth of Japan in every bite! Our master chefs bring you
-              <span className="font-semibold text-orange-700"> authentic flavors</span> from Tokyo's vibrant izakayas to
+              <span className="font-semibold text-orange-700"> authentic flavors</span> from Tokyo's vibrant Ipponyaris to
               your table. From perfectly grilled yakitori to comforting ramen, every dish is crafted with love and
               tradition.
             </p>
 
             <p className="text-lg text-gray-600 leading-relaxed">
               🍗 <span className="font-medium">Itadakimasu!</span> Join our family and discover why we're the most
-              beloved Japanese izakaya in town. Fresh ingredients, traditional recipes, and that special Japanese
+              beloved Japanese Ipponyari in town. Fresh ingredients, traditional recipes, and that special Japanese
               hospitality await you!
             </p>
 
@@ -83,7 +83,7 @@ export default function HomePreview() {
               {
                 icon: <Award className="w-8 h-8 text-white" />,
                 title: "Award Winning",
-                desc: "Best Japanese izakaya 3 years running",
+                desc: "Best Japanese Ipponyari 3 years running",
                 bg: "from-orange-700 to-orange-800",
               },
             ].map((card, idx) => (

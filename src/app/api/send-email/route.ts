@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
                 <tr>
                   <td style="background-image: linear-gradient(135deg, #f97316 0%, #ef4444 100%); padding: 40px 30px; text-align: center;">
                     <h1 style="margin: 0; color: #ffffff; font-size: 32px; font-weight: bold; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); letter-spacing: -0.5px;">
-                      Izakaya Tori Ichizu
+                    Ipponyari
                     </h1>
                     <p style="margin: 10px 0 0 0; color: #ffffff; font-size: 15px; opacity: 0.95; font-weight: 500;">
                       Customer Communication
@@ -59,10 +59,10 @@ export async function POST(request: NextRequest) {
                 <tr>
                   <td style="background-color: #f9fafb; padding: 30px 40px; text-align: center; border-top: 1px solid #e5e7eb;">
                     <p style="margin: 0 0 8px 0; color: #374151; font-size: 14px; font-weight: 500;">
-                      This email was sent from Izakaya Tori Ichizu
+                      This email was sent from Ipponyari
                     </p>
                     <p style="margin: 0; color: #6b7280; font-size: 13px;">
-                      © ${new Date().getFullYear()} Izakaya Tori Ichizu. All rights reserved.
+                      © ${new Date().getFullYear()} Ipponyari. All rights reserved.
                     </p>
                   </td>
                 </tr>

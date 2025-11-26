@@ -74,7 +74,7 @@ export default function RegisterPage() {
         localStorage.setItem("user_data", JSON.stringify(data.data.user))
 
         toast.success("Registration Successful!", {
-          description: "Welcome to Izakaya Tori Ichizu!",
+          description: "Welcome to Ipponyari Japanese Restaurant!",
         })
 
         setTimeout(() => {
@@ -108,9 +108,9 @@ export default function RegisterPage() {
         <div className="container mx-auto px-4 relative z-10 flex items-center justify-center min-h-screen">
           <Card className="w-full max-w-2xl bg-white shadow-2xl border-4 border-orange-400 !p-0">
             <CardHeader className="text-center bg-gradient-to-r from-orange-500 to-yellow-500 rounded-t-lg !p-0 px-6 py-4 !m-0">
-              <CardTitle className="text-3xl text-white mb-2 !mt-0">Izakaya Tori Ichizu</CardTitle>
+              <CardTitle className="text-3xl text-white mb-2 !mt-0">Ipponyari Japanese Restaurant</CardTitle>
               <h2 className="text-2xl text-white font-bold">Register</h2>
-              <p className="text-white/90 mt-2">Join Izakaya Tori Ichizu family!</p>
+              <p className="text-white/90 mt-2">Join Ipponyari Japanese Restaurant family!</p>
             </CardHeader>
             <CardContent className="pt-6 p-6">
               <form onSubmit={handleSubmit} className="space-y-6">

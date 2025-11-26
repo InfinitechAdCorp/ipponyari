@@ -15,7 +15,6 @@ import {
   Search,
   Loader2,
   ArrowUpDown,
-  Edit,
   Utensils,
   Clock,
   CheckCircle,
@@ -31,7 +30,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import {
   Dialog,
   DialogContent,
@@ -81,7 +79,7 @@ const scrollbarStyles = `
   /* Firefox scrollbar */
   scrollbar-width: thin;
   scrollbar-color: #9ca3af #f3f4f6;
-`;
+`
 
 interface Event {
   id: number
@@ -176,7 +174,7 @@ export default function EventsAdminPage() {
     )
   }
 
-  const handleStatusUpdate = async (eventId: number, newStatus: string, fromSheet: boolean = false, reason?: string) => {
+  const handleStatusUpdate = async (eventId: number, newStatus: string, fromSheet = false, reason?: string) => {
     if (fromSheet) {
       setIsSheetUpdating(true)
     } else {
@@ -189,7 +187,7 @@ export default function EventsAdminPage() {
       }
 
       const body: any = { status: newStatus }
-      if (newStatus === 'cancelled' && reason) {
+      if (newStatus === "cancelled" && reason) {
         body.reason = reason
       }
 
@@ -211,7 +209,7 @@ export default function EventsAdminPage() {
 
       toast({
         title: "Success",
-        description: `Event ${newStatus === 'confirmed' ? 'confirmed' : 'declined'} successfully! Email notification sent.`,
+        description: `Event ${newStatus === "confirmed" ? "confirmed" : "declined"} successfully! Email notification sent.`,
       })
 
       fetchEvents()
@@ -231,7 +229,7 @@ export default function EventsAdminPage() {
     }
   }
 
-  const openDeclineDialog = (eventId: number, fromSheet: boolean = false) => {
+  const openDeclineDialog = (eventId: number, fromSheet = false) => {
     setEventToDecline(eventId)
     setIsFromSheet(fromSheet)
     setDeclineReason("")
@@ -506,12 +504,14 @@ export default function EventsAdminPage() {
                   <span className="ml-1 sr-only sm:not-sr-only hidden sm:inline">View</span>
                 </Button>
               </DialogTrigger>
-              <DialogContent className="sm:max-w-[700px] sm:max-h-[800px] max-h-[100vh] overflow-y-auto bg-gradient-to-br from-orange-50 to-red-50">
+              <DialogContent className="sm:max-w-[700px] sm:max-h-[800px] max-h-[100vh] overflow-y-auto bg-gradient-to-br from-red-50 to-rose-50">
                 {selectedEvent && (
                   <>
-                    <DialogHeader className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-4 -m-6 mb-4 rounded-t-lg">
+                    <DialogHeader className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white p-4 -m-6 mb-4 rounded-t-lg">
                       <DialogTitle className="text-xl font-bold">Event Details - #{selectedEvent.id}</DialogTitle>
-                      <DialogDescription className="text-orange-100">Complete information for this event booking</DialogDescription>
+                      <DialogDescription className="text-red-100">
+                        Complete information for this event booking
+                      </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-3  max-h-[60vh] sm:max-h-[100vh] sm:overflow-y-hidden overflow-y-auto">
                       <style>{scrollbarStyles}</style>
@@ -663,7 +663,7 @@ export default function EventsAdminPage() {
                   <DropdownMenuItem
                     key={status.value}
                     onClick={() => {
-                      if (status.value === 'cancelled') {
+                      if (status.value === "cancelled") {
                         openDeclineDialog(event.id, false)
                       } else {
                         handleStatusUpdate(event.id, status.value)
@@ -711,18 +711,18 @@ export default function EventsAdminPage() {
   }, [itemsPerPage, globalFilter, statusFilter, eventTypeFilter])
 
   const handleItemsPerPageChange = (value: string) => {
-    setItemsPerPage(value === "all" ? -1 : parseInt(value))
+    setItemsPerPage(value === "all" ? -1 : Number.parseInt(value))
   }
 
   if (loading) {
     return (
       <SidebarProvider defaultOpen={!isMobile}>
-        <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+        <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
           <AppSidebar />
-          <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
+          <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
             <div className="flex items-center justify-center min-h-screen w-full">
               <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-6 py-4 rounded-xl shadow-lg">
-                <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#dc143c]" />
                 <span className="text-gray-700 font-medium">Loading events...</span>
               </div>
             </div>
@@ -734,243 +734,211 @@ export default function EventsAdminPage() {
 
   return (
     <SidebarProvider defaultOpen={!isMobile}>
-      <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+      <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
         <AppSidebar />
         <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
           {isMobile && (
             <div className="sticky top-0 z-50 flex h-12 items-center gap-2 border-b bg-white/90 backdrop-blur-sm px-4 md:hidden shadow-sm">
               <SidebarTrigger className="-ml-1" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+              <span className="text-sm font-semibold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
                 Events
               </span>
             </div>
           )}
           <main className="flex-1 overflow-auto p-3 sm:p-4 md:p-6">
             <div className="w-full space-y-4 sm:space-y-6">
-              <div className="justify-between space-y-3">
-                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
+              <div className="justify-between space-y-4">
+                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-red-100 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
                   <div className="space-y-1">
-                  <h1 className="sm:text-4xl text-3xl pb-2 font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                    Events Management
-                  </h1>
-                  <p className="text-sm sm:text-base text-gray-600 mt-1">Manage event bookings and track status</p>
-                </div>
-                <div className="flex space-x-2 lg:justify-end lg:justify-center-safe pt-3 sm:pt-4 justify-start">
-                  <div className="flex items-center gap-2 text-sm">
-                    <Utensils className="w-5 h-5 text-orange-500" />
-                    <span className="text-gray-600 text-lg font-medium">Total Events:</span>
-                    <span className="font-bold text-orange-600 underline underline-offset-4 text-lg">{events.length}</span>
+                    <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
+                      Event Management
+                    </h1>
+                    <p className="text-sm sm:text-base text-gray-600 mt-1">Manage event bookings and requests</p>
                   </div>
                 </div>
-              </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                {eventStatuses.map((status) => {
-                  const count = events.filter((event) => event.status === status.value).length
-                  const Icon = status.icon
-                  return (
-                    <Card
-                      key={status.value}
-                      className="p-4 bg-white/70 backdrop-blur-sm shadow-lg border border-orange-100 hover:shadow-xl transition-all duration-200"
-                    >
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="text-sm font-medium text-gray-600">{status.label}</p>
-                          <p className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                            {count}
-                          </p>
+                <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-red-100 overflow-hidden p-0">
+                  <div className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white">
+                    <div className="flex flex-col gap-4 p-4">
+                      <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+                        <div className={`${!isMobile && "max-w-sm"} relative flex-1`}>
+                          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" />
+                          <Input
+                            placeholder="Search events..."
+                            value={globalFilter || ""}
+                            onChange={(event) => setGlobalFilter(event.target.value)}
+                            className="pl-9 pr-3 py-2 w-full bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:bg-white/30 focus:border-white/50 transition-all duration-200"
+                          />
                         </div>
-                        <div className="bg-gradient-to-r from-orange-100 to-red-100 p-2 rounded-lg">
-                          <Icon className="w-6 h-6 text-orange-600" />
-                        </div>
-                      </div>
-                    </Card>
-                  )
-                })}
-              </div>
 
-              <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-orange-100 overflow-hidden p-0">
-                <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white">
-                  <div className="flex flex-col gap-4 p-4">
-                    <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
-                      <div className={`${!isMobile && "max-w-sm"} relative flex-1`}>
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" />
-                        <Input
-                          placeholder="Search events..."
-                          value={globalFilter || ""}
-                          onChange={(event) => setGlobalFilter(event.target.value)}
-                          className="pl-9 pr-3 py-2 w-full bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:bg-white/30 focus:border-white/50 transition-all duration-200"
-                        />
-                      </div>
-
-                      <div className="flex gap-2">
-                        <Select value={statusFilter} onValueChange={setStatusFilter}>
-                          <SelectTrigger className="w-32 bg-white/20 border-white/30 text-white focus:bg-white/30 focus:border-white/50">
-                            <SelectValue placeholder="Status" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">All Status</SelectItem>
-                            {eventStatuses.map((status) => (
-                              <SelectItem key={status.value} value={status.value}>
-                                {status.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-
-                        <Select value={eventTypeFilter} onValueChange={setEventTypeFilter}>
-                          <SelectTrigger className="w-32 bg-white/20 border-white/30 text-white focus:bg-white/30 focus:border-white/50">
-                            <SelectValue placeholder="Type" />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">All Types</SelectItem>
-                            {eventTypes.map((type) => (
-                              <SelectItem key={type.value} value={type.value}>
-                                {type.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <CardContent className="p-0 bg-white">
-                  <div className="p-6 pt-4">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
-                      <div className="text-sm text-gray-600 font-medium">
-                        Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} events
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor="items-per-page" className="text-sm text-gray-600 whitespace-nowrap">
-                          Items per page:
-                        </Label>
-                        <Select
-                          value={itemsPerPage === -1 ? "all" : itemsPerPage.toString()}
-                          onValueChange={handleItemsPerPageChange}
-                        >
-                          <SelectTrigger
-                            id="items-per-page"
-                            className="w-[100px] border-orange-200 focus:border-orange-400 focus:ring-orange-400"
-                          >
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="10">10</SelectItem>
-                            <SelectItem value="25">25</SelectItem>
-                            <SelectItem value="50">50</SelectItem>
-                            <SelectItem value="100">100</SelectItem>
-                            <SelectItem value="all">All</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </div>
-                    <div className="w-full">
-                      <div className="rounded-lg border border-orange-200 overflow-hidden shadow-lg">
-                        <div className="overflow-x-auto">
-                          <table className="w-full min-w-[800px]">
-                            <thead className="bg-gradient-to-r from-orange-100 to-red-100">
-                              <tr className="border-b border-orange-200">
-                                {table.getHeaderGroups().map((headerGroup) =>
-                                  headerGroup.headers.map((header) => (
-                                    <th
-                                      key={header.id}
-                                      className="text-left p-3 sm:p-4 text-sm font-semibold text-gray-700 tracking-wide"
-                                    >
-                                      {header.isPlaceholder ? null : (
-                                        <div className="flex items-center gap-2">
-                                          {typeof header.column.columnDef.header === "function"
-                                            ? header.column.columnDef.header(header.getContext())
-                                            : header.column.columnDef.header}
-                                        </div>
-                                      )}
-                                    </th>
-                                  ))
-                                )}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {paginatedRows.map((row, index) => (
-                                <tr
-                                  key={row.id}
-                                  className={`border-b border-orange-100 hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50 transition-all duration-200 ${
-                                    index % 2 === 0 ? "bg-white" : "bg-orange-25"
-                                  }`}
-                                >
-                                  {row.getVisibleCells().map((cell) => (
-                                    <td key={cell.id} className="p-3 sm:p-4 text-sm">
-                                      {typeof cell.column.columnDef.cell === "function"
-                                        ? cell.column.columnDef.cell(cell.getContext())
-                                        : (cell.getValue() as React.ReactNode)}
-                                    </td>
-                                  ))}
-                                </tr>
+                        <div className="flex gap-2">
+                          <Select value={statusFilter} onValueChange={setStatusFilter}>
+                            <SelectTrigger className="w-32 bg-white/20 border-white/30 text-white focus:bg-white/30 focus:border-white/50">
+                              <SelectValue placeholder="Status" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="all">All Status</SelectItem>
+                              {eventStatuses.map((status) => (
+                                <SelectItem key={status.value} value={status.value}>
+                                  {status.label}
+                                </SelectItem>
                               ))}
-                            </tbody>
-                          </table>
+                            </SelectContent>
+                          </Select>
+
+                          <Select value={eventTypeFilter} onValueChange={setEventTypeFilter}>
+                            <SelectTrigger className="w-32 bg-white/20 border-white/30 text-white focus:bg-white/30 focus:border-white/50">
+                              <SelectValue placeholder="Type" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="all">All Types</SelectItem>
+                              {eventTypes.map((type) => (
+                                <SelectItem key={type.value} value={type.value}>
+                                  {type.label}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
                         </div>
                       </div>
-                      {table.getRowModel().rows.length === 0 && (
-                        <div className="text-center py-12 text-gray-500 bg-white rounded-lg border border-orange-200 mt-4">
-                          <div className="bg-gradient-to-r from-orange-100 to-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <Utensils className="w-8 h-8 text-orange-500" />
-                          </div>
-                          <p className="text-lg font-medium text-gray-700">No events found</p>
-                          {globalFilter && (
-                            <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms or filters</p>
-                          )}
-                        </div>
-                      )}
-
-                      {totalPages > 1 && (
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-4 border-t border-orange-200">
-                          <div className="text-sm text-gray-600">
-                            Page {currentPage} of {totalPages}
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage(1)}
-                              disabled={currentPage === 1}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              First
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
-                              disabled={currentPage === 1}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Previous
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
-                              disabled={currentPage === totalPages}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Next
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage(totalPages)}
-                              disabled={currentPage === totalPages}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Last
-                            </Button>
-                          </div>
-                        </div>
-                      )}
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                  <CardContent className="p-0 bg-white">
+                    <div className="p-6 pt-4">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
+                        <div className="text-sm text-gray-600 font-medium">
+                          Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} events
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Label htmlFor="items-per-page" className="text-sm text-gray-600 whitespace-nowrap">
+                            Items per page:
+                          </Label>
+                          <Select
+                            value={itemsPerPage === -1 ? "all" : itemsPerPage.toString()}
+                            onValueChange={handleItemsPerPageChange}
+                          >
+                            <SelectTrigger
+                              id="items-per-page"
+                              className="w-[100px] border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                            >
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="10">10</SelectItem>
+                              <SelectItem value="25">25</SelectItem>
+                              <SelectItem value="50">50</SelectItem>
+                              <SelectItem value="100">100</SelectItem>
+                              <SelectItem value="all">All</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      <div className="w-full">
+                        <div className="rounded-lg border border-orange-200 overflow-hidden shadow-lg">
+                          <div className="overflow-x-auto">
+                            <table className="w-full min-w-[800px]">
+                              <thead className="bg-gradient-to-r from-orange-100 to-red-100">
+                                <tr className="border-b border-orange-200">
+                                  {table.getHeaderGroups().map((headerGroup) =>
+                                    headerGroup.headers.map((header) => (
+                                      <th
+                                        key={header.id}
+                                        className="text-left p-3 sm:p-4 text-sm font-semibold text-gray-700 tracking-wide"
+                                      >
+                                        {header.isPlaceholder ? null : (
+                                          <div className="flex items-center gap-2">
+                                            {typeof header.column.columnDef.header === "function"
+                                              ? header.column.columnDef.header(header.getContext())
+                                              : header.column.columnDef.header}
+                                          </div>
+                                        )}
+                                      </th>
+                                    )),
+                                  )}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {paginatedRows.map((row, index) => (
+                                  <tr
+                                    key={row.id}
+                                    className={`border-b border-orange-100 hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50 transition-all duration-200 ${
+                                      index % 2 === 0 ? "bg-white" : "bg-orange-25"
+                                    }`}
+                                  >
+                                    {row.getVisibleCells().map((cell) => (
+                                      <td key={cell.id} className="p-3 sm:p-4 text-sm">
+                                        {typeof cell.column.columnDef.cell === "function"
+                                          ? cell.column.columnDef.cell(cell.getContext())
+                                          : (cell.getValue() as React.ReactNode)}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                        {table.getRowModel().rows.length === 0 && (
+                          <div className="text-center py-12 text-gray-500 bg-white rounded-lg border border-orange-200 mt-4">
+                            <div className="bg-gradient-to-r from-orange-100 to-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                              <Utensils className="w-8 h-8 text-orange-500" />
+                            </div>
+                            <p className="text-lg font-medium text-gray-700">No events found</p>
+                            {globalFilter && (
+                              <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms or filters</p>
+                            )}
+                          </div>
+                        )}
+
+                        {totalPages > 1 && (
+                          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-4 border-t border-orange-200">
+                            <div className="text-sm text-gray-600">
+                              Page {currentPage} of {totalPages}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(1)}
+                                disabled={currentPage === 1}
+                                className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
+                              >
+                                First
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                                disabled={currentPage === 1}
+                                className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
+                              >
+                                Previous
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                                disabled={currentPage === totalPages}
+                                className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
+                              >
+                                Next
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setCurrentPage(totalPages)}
+                                disabled={currentPage === totalPages}
+                                className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
+                              >
+                                Last
+                              </Button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </main>

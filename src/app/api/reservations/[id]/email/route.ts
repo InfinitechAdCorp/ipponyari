@@ -61,7 +61,7 @@ export async function POST(
     let htmlContent = ""
 
     if (action === "confirm") {
-      subject = "Reservation Confirmed - Izakaya Tori Ichizu"
+      subject = "Reservation Confirmed - Ipponyari"
       htmlContent = `
         <!DOCTYPE html>
         <html>
@@ -87,7 +87,7 @@ export async function POST(
                     <td style="padding: 40px 30px;">
                       <p style="font-size: 16px; color: #374151; margin: 0 0 20px;">Dear ${reservation.name},</p>
                       
-                      <p style="font-size: 16px; color: #374151; margin: 0 0 30px;">Great news! Your reservation at <strong>Izakaya Tori Ichizu</strong> has been confirmed.</p>
+                      <p style="font-size: 16px; color: #374151; margin: 0 0 30px;">Great news! Your reservation at <strong>Ipponyari Japanese Restaurant</strong> has been confirmed.</p>
                       
                       <!-- Reservation Details Box -->
                       <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 4px; margin-bottom: 30px;">
@@ -137,7 +137,7 @@ export async function POST(
                   <tr>
                     <td style="background-color: #f9fafb; padding: 20px; text-align: center; border-radius: 0 0 8px 8px;">
                       <p style="margin: 0; font-size: 14px; color: #6b7280;">
-                        © ${new Date().getFullYear()} Izakaya Tori Ichizu. All rights reserved.
+                        © ${new Date().getFullYear()} Ipponyari. All rights reserved.
                       </p>
                     </td>
                   </tr>
@@ -149,7 +149,7 @@ export async function POST(
         </html>
       `
     } else if (action === "decline") {
-      subject = "Reservation Update -Izakaya Tori Ichizu"
+      subject = "Reservation Update -Ipponyari"
       htmlContent = `
         <!DOCTYPE html>
         <html>
@@ -175,7 +175,7 @@ export async function POST(
                     <td style="padding: 40px 30px;">
                       <p style="font-size: 16px; color: #374151; margin: 0 0 20px;">Dear ${reservation.name},</p>
                       
-                      <p style="font-size: 16px; color: #374151; margin: 0 0 30px;">We regret to inform you that we are unable to accommodate your reservation at <strong>Izakaya Tori Ichizu</strong> for the following date and time:</p>
+                      <p style="font-size: 16px; color: #374151; margin: 0 0 30px;">We regret to inform you that we are unable to accommodate your reservation at <strong>Ipponyari</strong> for the following date and time:</p>
                       
                       <!-- Reservation Details Box -->
                       <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #fee2e2; border-left: 4px solid #dc2626; border-radius: 4px; margin-bottom: 30px;">
@@ -226,7 +226,7 @@ export async function POST(
                   <tr>
                     <td style="background-color: #f9fafb; padding: 20px; text-align: center; border-radius: 0 0 8px 8px;">
                       <p style="margin: 0; font-size: 14px; color: #6b7280;">
-                        © ${new Date().getFullYear()} Izakaya Tori Ichizu. All rights reserved.
+                        © ${new Date().getFullYear()} Ipponyari. All rights reserved.
                       </p>
                     </td>
                   </tr>
@@ -240,7 +240,7 @@ export async function POST(
     }
 
     await transporter.sendMail({
-      from: `"Izakaya Tori Ichizu" <${process.env.SMTP_FROM}>`,
+      from: `"Ipponyari" <${process.env.SMTP_FROM}>`,
       to: reservation.email,
       subject,
       html: htmlContent,

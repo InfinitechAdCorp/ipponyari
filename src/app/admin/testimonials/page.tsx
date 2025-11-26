@@ -10,19 +10,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
 import { Badge } from "@/components/ui/badge"
-import {
-  Trash2,
-  Edit,
-  Plus,
-  Search,
-  ArrowUpDown,
-  Loader2,
-  MoreHorizontal,
-  Eye,
-  Star,
-  Mail,
-  User,
-} from "lucide-react"
+import { Trash2, Edit, Plus, Search, ArrowUpDown, Loader2, MoreHorizontal, Eye, Star, Mail, User } from "lucide-react"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 import {
@@ -430,15 +418,16 @@ export default function TestimonialsAdmin() {
                               {Array.from({ length: selectedTestimonial.rating }).map((_, i) => (
                                 <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
                               ))}
-                              <span className="ml-2 text-sm text-gray-600">
-                                {selectedTestimonial.rating} out of 5
-                              </span>
+                              <span className="ml-2 text-sm text-gray-600">{selectedTestimonial.rating} out of 5</span>
                             </div>
                           </div>
                           <div>
                             <Label className="text-sm font-medium text-gray-500">Status</Label>
                             <div className="mt-1">
-                              <Badge variant="outline" className={`text-sm ${getStatusColor(selectedTestimonial.status)}`}>
+                              <Badge
+                                variant="outline"
+                                className={`text-sm ${getStatusColor(selectedTestimonial.status)}`}
+                              >
                                 {selectedTestimonial.status.charAt(0).toUpperCase() +
                                   selectedTestimonial.status.slice(1)}
                               </Badge>
@@ -551,18 +540,18 @@ export default function TestimonialsAdmin() {
   }, [itemsPerPage, globalFilter])
 
   const handleItemsPerPageChange = (value: string) => {
-    setItemsPerPage(value === "all" ? -1 : parseInt(value))
+    setItemsPerPage(value === "all" ? -1 : Number.parseInt(value))
   }
 
   if (loading) {
     return (
       <SidebarProvider defaultOpen={!isMobile}>
-        <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+        <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
           <AppSidebar />
           <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
             <div className="flex items-center justify-center min-h-screen w-full">
               <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-6 py-4 rounded-xl shadow-lg">
-                <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#dc143c]" />
                 <span className="text-gray-700 font-medium">Loading testimonials...</span>
               </div>
             </div>
@@ -574,332 +563,285 @@ export default function TestimonialsAdmin() {
 
   return (
     <SidebarProvider defaultOpen={!isMobile}>
-      <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+      <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
         <AppSidebar />
-        <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
-          {isMobile && (
-            <div className="sticky top-0 z-50 flex h-12 items-center gap-2 border-b bg-white/90 backdrop-blur-sm px-4 md:hidden shadow-sm">
-              <SidebarTrigger className="-ml-1" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
-                Testimonials
-              </span>
-            </div>
-          )}
-          <main className="flex-1 overflow-auto p-3 sm:p-4 md:p-6">
-            <div className="max-w-full space-y-4 sm:space-y-6">
-              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100">
-                  <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+        <main className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
+          <header className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white py-4 sm:py-6 px-4 sm:px-6 lg:px-8 shadow-lg">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <SidebarTrigger className="md:hidden text-white hover:bg-white/20 p-2 rounded-lg" />
+                <div>
+                  <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold bg-gradient-to-r from-white to-red-100 bg-clip-text text-transparent">
                     Testimonials Management
                   </h1>
-                  <p className="text-sm sm:text-base text-gray-600 mt-1">Manage customer feedback and reviews</p>
+                  <p className="text-red-100 text-xs sm:text-sm mt-1">Manage customer testimonials and reviews</p>
                 </div>
               </div>
-
-              {isAdding && (
-                <Card className="border-2 border-orange-200 shadow-xl">
-                  <CardHeader className="border-b bg-gradient-to-r from-orange-500 to-red-500 text-white">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h2 className="text-2xl font-bold">
-                          {editingId ? "Edit Testimonial" : "Create New Testimonial"}
-                        </h2>
-                        <p className="text-orange-100 mt-1">Fill in the testimonial details</p>
-                      </div>
+              <Dialog open={isAdding} onOpenChange={setIsAdding}>
+                <Button
+                  onClick={() => {
+                    resetForm()
+                    setIsAdding(true)
+                  }}
+                  className="bg-white text-[#dc143c] hover:bg-red-50 shadow-md w-full sm:w-auto"
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Testimonial
+                </Button>
+                <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
+                  <DialogHeader>
+                    <DialogTitle>{editingId ? "Edit Testimonial" : "Add New Testimonial"}</DialogTitle>
+                    <DialogDescription>
+                      {editingId
+                        ? "Update the testimonial details below."
+                        : "Enter the details for the new testimonial."}
+                    </DialogDescription>
+                  </DialogHeader>
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="client_name">Client Name</Label>
+                      <Input
+                        id="client_name"
+                        value={formData.client_name}
+                        onChange={(e) => setFormData({ ...formData, client_name: e.target.value })}
+                        placeholder="Enter client name"
+                        required
+                      />
                     </div>
-                  </CardHeader>
-                  <CardContent className="pt-6 bg-white">
-                    <form onSubmit={handleSubmit} className="space-y-6">
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <Label htmlFor="client_name" className="text-gray-700 font-medium">
-                            Client Name
-                          </Label>
-                          <Input
-                            id="client_name"
-                            placeholder="Enter client name"
-                            value={formData.client_name}
-                            onChange={(e) => setFormData({ ...formData, client_name: e.target.value })}
-                            required
-                            disabled={isSubmitting}
-                            className="border-orange-200 focus:border-orange-400 focus:ring-orange-400"
-                          />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="client_email" className="text-gray-700 font-medium">
-                            Client Email
-                          </Label>
-                          <Input
-                            id="client_email"
-                            type="email"
-                            placeholder="Enter client email"
-                            value={formData.client_email}
-                            onChange={(e) => setFormData({ ...formData, client_email: e.target.value })}
-                            required
-                            disabled={isSubmitting}
-                            className="border-orange-200 focus:border-orange-400 focus:ring-orange-400"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="space-y-2">
-                          <Label htmlFor="rating" className="text-gray-700 font-medium">
-                            Rating
-                          </Label>
-                          <Select
-                            value={formData.rating.toString()}
-                            onValueChange={(value) => setFormData({ ...formData, rating: parseInt(value) })}
-                            disabled={isSubmitting}
-                          >
-                            <SelectTrigger className="border-orange-200 focus:border-orange-400 focus:ring-orange-400">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {[1, 2, 3, 4, 5].map((num) => (
-                                <SelectItem key={num} value={num.toString()}>
-                                  {num} Star{num > 1 ? "s" : ""}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="status" className="text-gray-700 font-medium">
-                            Status
-                          </Label>
-                          <Select
-                            value={formData.status}
-                            onValueChange={(value: "pending" | "approved" | "rejected") =>
-                              setFormData({ ...formData, status: value })
-                            }
-                            disabled={isSubmitting}
-                          >
-                            <SelectTrigger className="border-orange-200 focus:border-orange-400 focus:ring-orange-400">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="pending">Pending</SelectItem>
-                              <SelectItem value="approved">Approved</SelectItem>
-                              <SelectItem value="rejected">Rejected</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="message" className="text-gray-700 font-medium">
-                          Message
-                        </Label>
-                        <Textarea
-                          id="message"
-                          placeholder="Enter testimonial message"
-                          value={formData.message}
-                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          required
-                          disabled={isSubmitting}
-                          rows={4}
-                          className="resize-none border-orange-200 focus:border-orange-400 focus:ring-orange-400"
-                        />
-                      </div>
-
-                      <DialogFooter className="gap-2">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={resetForm}
-                          disabled={isSubmitting}
-                          className="flex-1 sm:flex-none border-orange-300 text-orange-600 hover:bg-orange-50"
-                        >
-                          Cancel
-                        </Button>
-                        <Button
-                          type="submit"
-                          disabled={isSubmitting}
-                          className="flex-1 sm:flex-none bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-semibold shadow-lg"
-                        >
-                          {isSubmitting ? (
-                            <>
-                              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                              {editingId ? "Updating..." : "Creating..."}
-                            </>
-                          ) : editingId ? (
-                            "Update Testimonial"
-                          ) : (
-                            "Create Testimonial"
-                          )}
-                        </Button>
-                      </DialogFooter>
-                    </form>
-                  </CardContent>
-                </Card>
-              )}
-
-              <Card className="bg-white/70 backdrop-blur-sm shadow-xl border-orange-100 overflow-hidden p-0">
-                <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white">
-                  <div className="flex flex-col gap-4 p-4">
-                    <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-                      <div className="relative flex-1 max-w-sm">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70" />
-                        <Input
-                          placeholder="Search testimonials..."
-                          value={globalFilter || ""}
-                          onChange={(event) => setGlobalFilter(event.target.value)}
-                          className="pl-9 pr-3 py-2 w-full bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:bg-white/30 focus:border-white/50 transition-all duration-200"
-                        />
-                      </div>
-
-                      <Button
-                        size="sm"
-                        onClick={() => setIsAdding(true)}
-                        className="shrink-0 bg-white text-orange-600 hover:bg-orange-50 hover:text-orange-700 font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+                    <div className="space-y-2">
+                      <Label htmlFor="client_email">Client Email</Label>
+                      <Input
+                        id="client_email"
+                        type="email"
+                        value={formData.client_email}
+                        onChange={(e) => setFormData({ ...formData, client_email: e.target.value })}
+                        placeholder="Enter client email"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="rating">Rating</Label>
+                      <Select
+                        value={formData.rating.toString()}
+                        onValueChange={(value) => setFormData({ ...formData, rating: Number.parseInt(value) })}
                       >
-                        <Plus className="mr-2 h-4 w-4" />
-                        <span className="hidden sm:inline">Add Testimonial</span>
-                        <span className="sm:hidden">Add</span>
-                      </Button>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select rating" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {[1, 2, 3, 4, 5].map((num) => (
+                            <SelectItem key={num} value={num.toString()}>
+                              {num} Star{num > 1 ? "s" : ""}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="message">Message</Label>
+                      <Textarea
+                        id="message"
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        placeholder="Enter testimonial message"
+                        rows={4}
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="status">Status</Label>
+                      <Select
+                        value={formData.status}
+                        onValueChange={(value: "pending" | "approved" | "rejected") =>
+                          setFormData({ ...formData, status: value })
+                        }
+                      >
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select status" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="pending">Pending</SelectItem>
+                          <SelectItem value="approved">Approved</SelectItem>
+                          <SelectItem value="rejected">Rejected</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <DialogFooter className="flex flex-col sm:flex-row gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={resetForm}
+                        className="w-full sm:w-auto bg-transparent"
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full sm:w-auto bg-gradient-to-r from-[#dc143c] to-[#b91c1c] hover:from-[#b91c1c] hover:to-[#991b1b]"
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            {editingId ? "Updating..." : "Creating..."}
+                          </>
+                        ) : editingId ? (
+                          "Update Testimonial"
+                        ) : (
+                          "Create Testimonial"
+                        )}
+                      </Button>
+                    </DialogFooter>
+                  </form>
+                </DialogContent>
+              </Dialog>
+            </div>
+          </header>
+
+          <div className="p-4 sm:p-6 lg:p-8 border-t-4 border-red-100">
+            <Card className="shadow-xl border-0 overflow-hidden">
+              <CardHeader className="bg-white border-b border-gray-100 p-4 sm:p-6">
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                    <Input
+                      placeholder="Search testimonials..."
+                      value={globalFilter ?? ""}
+                      onChange={(e) => setGlobalFilter(e.target.value)}
+                      className="pl-10 w-full"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-gray-500 whitespace-nowrap">Show:</span>
+                    <Select
+                      value={itemsPerPage === -1 ? "all" : itemsPerPage.toString()}
+                      onValueChange={handleItemsPerPageChange}
+                    >
+                      <SelectTrigger className="w-20">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="5">5</SelectItem>
+                        <SelectItem value="10">10</SelectItem>
+                        <SelectItem value="25">25</SelectItem>
+                        <SelectItem value="50">50</SelectItem>
+                        <SelectItem value="all">All</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
-                <CardContent className="p-0 bg-white">
-                  <div className="p-6 pt-4">
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
-                      <div className="text-sm text-gray-600 font-medium">
-                        Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} testimonials
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor="items-per-page" className="text-sm text-gray-600 whitespace-nowrap">
-                          Items per page:
-                        </Label>
-                        <Select
-                          value={itemsPerPage === -1 ? "all" : itemsPerPage.toString()}
-                          onValueChange={handleItemsPerPageChange}
-                        >
-                          <SelectTrigger
-                            id="items-per-page"
-                            className="w-[100px] border-orange-200 focus:border-orange-400 focus:ring-orange-400"
-                          >
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="10">10</SelectItem>
-                            <SelectItem value="25">25</SelectItem>
-                            <SelectItem value="50">50</SelectItem>
-                            <SelectItem value="100">100</SelectItem>
-                            <SelectItem value="all">All</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                    </div>
-                    <div className="w-full">
-                      <div className="rounded-lg border border-orange-200 overflow-hidden shadow-lg">
-                        <div className="overflow-x-auto">
-                          <table className="w-full min-w-[600px]">
-                            <thead className="bg-gradient-to-r from-orange-100 to-red-100">
-                              <tr className="border-b border-orange-200">
-                                {table.getHeaderGroups().map((headerGroup) =>
-                                  headerGroup.headers.map((header) => (
-                                    <th
-                                      key={header.id}
-                                      className="text-left p-3 sm:p-4 text-sm font-semibold text-gray-700 tracking-wide"
-                                    >
-                                      {header.isPlaceholder ? null : (
-                                        <div className="flex items-center gap-2">
-                                          {typeof header.column.columnDef.header === "function"
-                                            ? header.column.columnDef.header(header.getContext())
-                                            : header.column.columnDef.header}
-                                        </div>
-                                      )}
-                                    </th>
-                                  ))
-                                )}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {paginatedRows.map((row, index) => (
-                                <tr
-                                  key={row.id}
-                                  className={`border-b border-orange-100 hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50 transition-all duration-200 ${
-                                    index % 2 === 0 ? "bg-white" : "bg-orange-25"
-                                  }`}
-                                >
-                                  {row.getVisibleCells().map((cell) => (
-                                    <td key={cell.id} className="p-3 sm:p-4 text-sm">
-                                      {typeof cell.column.columnDef.cell === "function"
-                                        ? cell.column.columnDef.cell(cell.getContext())
-                                        : (cell.getValue() as React.ReactNode)}
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                      {table.getRowModel().rows.length === 0 && (
-                        <div className="text-center py-12 text-gray-500 bg-white rounded-lg border border-orange-200 mt-4">
-                          <div className="bg-gradient-to-r from-orange-100 to-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <Search className="w-8 h-8 text-orange-500" />
-                          </div>
-                          <p className="text-lg font-medium text-gray-700">No testimonials found</p>
-                          {globalFilter && (
-                            <p className="text-sm mt-1 text-gray-500">Try adjusting your search terms</p>
-                          )}
-                        </div>
-                      )}
-
-                      {totalPages > 1 && (
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-4 border-t border-orange-200">
-                          <div className="text-sm text-gray-600">
-                            Page {currentPage} of {totalPages}
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage(1)}
-                              disabled={currentPage === 1}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              First
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
-                              disabled={currentPage === 1}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Previous
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
-                              disabled={currentPage === totalPages}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Next
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setCurrentPage(totalPages)}
-                              disabled={currentPage === totalPages}
-                              className="border-orange-300 text-orange-600 hover:bg-orange-50 disabled:opacity-50"
-                            >
-                              Last
-                            </Button>
-                          </div>
-                        </div>
-                      )}
-                    </div>
+              </CardHeader>
+              <CardContent className="p-0">
+                {testimonials.length === 0 ? (
+                  <div className="text-center py-12">
+                    <Star className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">No testimonials yet</h3>
+                    <p className="text-gray-500 mb-4">Get started by adding your first testimonial.</p>
+                    <Button
+                      onClick={() => {
+                        resetForm()
+                        setIsAdding(true)
+                      }}
+                      className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] hover:from-[#b91c1c] hover:to-[#991b1b]"
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      Add First Testimonial
+                    </Button>
                   </div>
-                </CardContent>
-              </Card>
-            </div>
-          </main>
-        </div>
+                ) : (
+                  <>
+                    <div className="overflow-x-auto">
+                      <table className="w-full">
+                        <thead>
+                          <tr className="border-b bg-gray-50">
+                            {table.getHeaderGroups().map((headerGroup) =>
+                              headerGroup.headers.map((header) => (
+                                <th
+                                  key={header.id}
+                                  className="text-left py-3 px-4 text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                >
+                                  {header.isPlaceholder
+                                    ? null
+                                    : typeof header.column.columnDef.header === "function"
+                                      ? header.column.columnDef.header(header.getContext())
+                                      : header.column.columnDef.header}
+                                </th>
+                              )),
+                            )}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {paginatedRows.map((row) => (
+                            <tr key={row.id} className="border-b hover:bg-gray-50 transition-colors">
+                              {row.getVisibleCells().map((cell) => (
+                                <td key={cell.id} className="py-3 px-4">
+                                  {typeof cell.column.columnDef.cell === "function"
+                                    ? cell.column.columnDef.cell(cell.getContext())
+                                    : cell.getValue()}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {totalPages > 1 && (
+                      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 border-t">
+                        <div className="text-sm text-gray-500">
+                          Showing {startIndex + 1} to {Math.min(endIndex, totalItems)} of {totalItems} testimonials
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                            disabled={currentPage === 1}
+                          >
+                            Previous
+                          </Button>
+                          <div className="flex items-center gap-1">
+                            {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                              let pageNum
+                              if (totalPages <= 5) {
+                                pageNum = i + 1
+                              } else if (currentPage <= 3) {
+                                pageNum = i + 1
+                              } else if (currentPage >= totalPages - 2) {
+                                pageNum = totalPages - 4 + i
+                              } else {
+                                pageNum = currentPage - 2 + i
+                              }
+                              return (
+                                <Button
+                                  key={pageNum}
+                                  variant={currentPage === pageNum ? "default" : "outline"}
+                                  size="sm"
+                                  onClick={() => setCurrentPage(pageNum)}
+                                  className={currentPage === pageNum ? "bg-[#dc143c] hover:bg-[#b91c1c]" : ""}
+                                >
+                                  {pageNum}
+                                </Button>
+                              )
+                            })}
+                          </div>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                            disabled={currentPage === totalPages}
+                          >
+                            Next
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        </main>
       </div>
     </SidebarProvider>
   )

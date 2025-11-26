@@ -38,7 +38,7 @@ export default function NotFound() {
         
 
         {/* Footer message */}
-        <p className="text-gray-500 text-sm mt-12">🍜 Izakaya Tori Ichizu - Where every page has a purpose</p>
+        <p className="text-gray-500 text-sm mt-12">🍜 Ipponyari - Where every page has a purpose</p>
       </div>
     </div>
   )

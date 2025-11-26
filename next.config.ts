@@ -18,7 +18,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "infinitask.click",
+        hostname: "infinitech-api12.site",
         pathname: "/**",
       },
       {
@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
         hostname: "**",
       },
     ],
-    domains: ['localhost', '127.0.0.1', 'infinitask.click'],
+    domains: ['localhost', '127.0.0.1', 'infinitech-api12.site'],
     unoptimized: true,
   },
   productionBrowserSourceMaps: false,
@@ -57,7 +57,7 @@ const nextConfig: NextConfig = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https: http:",
               "font-src 'self' data:",
-              "connect-src 'self' http://localhost:8000 https://infinitask.click https://*.infinitask.click",
+              "connect-src 'self' http://localhost:8000 https://infinitech-api12.site https://*.infinitech-api12.site",
               "media-src 'self' https: http:",
               "object-src 'none'",
               "base-uri 'self'",

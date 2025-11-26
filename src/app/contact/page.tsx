@@ -142,9 +142,9 @@ export default function Contact() {
                   <Mail className="w-8 h-8 text-yellow-400 mx-auto mb-3" />
                   <h3 className="font-semibold mb-2 text-yellow-300">Email Us</h3>
                   <p className="text-sm text-yellow-200/80">
-                    hello@izakayatorichizu.com
+                    hello@Ipponyaritorichizu.com
                     <br />
-                    reservations@izakayatorichizu.com
+                    reservations@Ipponyari.com
                     <br />
                     We respond within 24hrs
                   </p>
@@ -308,7 +308,7 @@ export default function Contact() {
           <CardContent>
             <div className="overflow-hidden rounded-lg border border-orange-600/50">
               <iframe
-                title="Izakaya Tori Ichizu Location"
+                title="Ipponyari Location"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.4945420033205!2d120.98460257510561!3d14.57087308591194!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397cb2a0466cd07%3A0x7b71aa67a7ff8369!2zSXpha3lhIFRvcmkgSWNoaXp1!5e0!3m2!1sen!2sph!4v1759719446311!5m2!1sen!2sph"
                 width="100%"
                 height="450"

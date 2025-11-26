@@ -68,7 +68,7 @@ export const useCartStore = create<CartStore>()(
       },
     }),
     {
-      name: "Izakaya Tori Ichizu-cart-storage",
+      name: "Ipponyari Japanese Restaurant-cart-storage",
     },
   ),
 )

@@ -36,7 +36,7 @@ export async function POST(request: Request) {
         </div>
 
         <div style="border-top: 1px solid #ddd; padding-top: 20px; margin-top: 20px; color: #999; font-size: 12px;">
-          <p style="margin: 0;">Best regards,<br><strong>IZAKAYA TORI ICHIZU Team</strong></p>
+          <p style="margin: 0;">Best regards,<br><strong>Ipponyari Team</strong></p>
         </div>
       </div>
     `

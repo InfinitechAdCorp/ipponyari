@@ -16,9 +16,9 @@ type Message = {
 
 const FAQ_DATA = [
   {
-    question: "What type of restaurant is Izakaya Tori Ichizu?",
+    question: "What type of restaurant is Ipponyari Japanese Restaurant?",
     answer:
-      "Izakaya Tori Ichizu is an authentic Japanese izakaya specializing in yakitori (grilled chicken skewers) and traditional Japanese pub fare. We've been serving the community since 2018.",
+      "Ipponyari Japanese Restaurant is an authentic Japanese Ipponyari specializing in yakitori (grilled chicken skewers) and traditional Japanese pub fare. We've been serving the community since 2018.",
   },
   {
     question: "What are your operating hours?",
@@ -30,9 +30,9 @@ const FAQ_DATA = [
       "Yes! We offer vegetarian and vegan options including vegetable yakitori, edamame, and traditional Japanese vegetable dishes.",
   },
   {
-    question: "What makes Izakaya Tori Ichizu special?",
+    question: "What makes Ipponyari Japanese Restaurant special?",
     answer:
-      "We specialize in premium yakitori using the finest chicken, grilled over charcoal to perfection. Our chefs are trained in Tokyo and bring authentic Japanese izakaya experience with traditional recipes and warm hospitality.",
+      "We specialize in premium yakitori using the finest chicken, grilled over charcoal to perfection. Our chefs are trained in Tokyo and bring authentic Japanese Ipponyari experience with traditional recipes and warm hospitality.",
   },
   {
     question: "Do you take reservations?",
@@ -61,7 +61,7 @@ export default function CustomerServiceChatbot() {
   useEffect(() => {
     if (isOpen && messages.length === 0 && !isChatEnded) {
       setTimeout(() => {
-        addBotMessage("Hello! Welcome to Izakaya Tori Ichizu 🍗 Please select a question below to get started!")
+        addBotMessage("Hello! Welcome to Ipponyari Japanese Restaurant 🍗 Please select a question below to get started!")
       }, 500)
     }
   }, [isOpen, messages.length, isChatEnded])
@@ -100,7 +100,7 @@ export default function CustomerServiceChatbot() {
     setMessages([])
     setIsChatEnded(false)
     setTimeout(() => {
-      addBotMessage("Hello! Welcome back to Izakaya Tori Ichizu 🍗 Please select a question below to get started!")
+      addBotMessage("Hello! Welcome back to Ipponyari Japanese Restaurant 🍗 Please select a question below to get started!")
     }, 500)
   }
 
@@ -148,7 +148,7 @@ export default function CustomerServiceChatbot() {
                 <CardTitle className="text-lg font-semibold">Customer Service</CardTitle>
                 <p className="text-xs text-white/90 flex items-center gap-1">
                   <span className="w-2 h-2 bg-yellow-300 rounded-full animate-pulse"></span>
-                  Izakaya Tori Ichizu
+                  Ipponyari Japanese Restaurant
                 </p>
               </div>
             </div>

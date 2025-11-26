@@ -6,8 +6,26 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog"
-import { CheckCircle, ChevronLeft, ChevronRight, Clock, Loader2, Plus, XCircle, Users, Mail, ThumbsDown } from "lucide-react"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog"
+import {
+  CheckCircle,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Loader2,
+  Plus,
+  XCircle,
+  Users,
+  Mail,
+  ThumbsDown,
+} from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
@@ -69,7 +87,7 @@ export default function ReservationsAdmin() {
 
   useEffect(() => {
     fetchReservations()
-    const stored = localStorage.getItem('viewedReservations')
+    const stored = localStorage.getItem("viewedReservations")
     if (stored) {
       setViewedReservations(new Set(JSON.parse(stored)))
     }
@@ -188,7 +206,7 @@ export default function ReservationsAdmin() {
 
   function formatTime(timeString: string) {
     const [hours, minutes] = timeString.split(":")
-    const hour = parseInt(hours)
+    const hour = Number.parseInt(hours)
     const minute = minutes || "00"
     const period = hour >= 12 ? "PM" : "AM"
     const displayHour = hour % 12 || 12
@@ -199,7 +217,7 @@ export default function ReservationsAdmin() {
     if (viewedReservations.has(reservationId)) {
       return false
     }
-    
+
     const created = new Date(createdAt)
     const now = new Date()
     const hoursDiff = (now.getTime() - created.getTime()) / (1000 * 60 * 60)
@@ -210,7 +228,7 @@ export default function ReservationsAdmin() {
     const newViewed = new Set(viewedReservations)
     newViewed.add(reservationId)
     setViewedReservations(newViewed)
-    localStorage.setItem('viewedReservations', JSON.stringify(Array.from(newViewed)))
+    localStorage.setItem("viewedReservations", JSON.stringify(Array.from(newViewed)))
   }
 
   async function handleCreateReservation() {
@@ -426,7 +444,7 @@ export default function ReservationsAdmin() {
           description: "Status updated successfully",
         })
       }
-      
+
       fetchReservations()
       if (selectedReservation?.id === id) {
         setSelectedReservation({ ...selectedReservation, status: newStatus })
@@ -463,12 +481,12 @@ export default function ReservationsAdmin() {
   if (loading) {
     return (
       <SidebarProvider defaultOpen={!isMobile}>
-        <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+        <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
           <AppSidebar />
           <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-72"}`}>
             <div className="flex items-center justify-center min-h-screen w-full">
               <div className="flex items-center gap-2 bg-white/80 backdrop-blur-sm px-6 py-4 rounded-xl shadow-lg">
-                <Loader2 className="h-6 w-6 animate-spin text-orange-500" />
+                <Loader2 className="h-6 w-6 animate-spin text-[#dc143c]" />
                 <span className="text-gray-700 font-medium">Loading reservations...</span>
               </div>
             </div>
@@ -480,13 +498,13 @@ export default function ReservationsAdmin() {
 
   return (
     <SidebarProvider defaultOpen={!isMobile}>
-      <div className="flex min-h-screen w-full bg-gradient-to-br from-orange-50 to-red-50">
+      <div className="flex min-h-screen w-full bg-gradient-to-br from-red-50 to-rose-50">
         <AppSidebar />
         <div className={`flex-1 min-w-0 ${isMobile ? "ml-0" : "ml-60"}`}>
           {isMobile && (
             <div className="sticky top-0 z-50 flex h-12 items-center gap-2 border-b bg-white/90 backdrop-blur-sm px-4 md:hidden shadow-sm">
               <SidebarTrigger className="-ml-1" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+              <span className="text-sm font-semibold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
                 Reservations Calendar
               </span>
             </div>
@@ -494,17 +512,19 @@ export default function ReservationsAdmin() {
           <main className="flex-1 overflow-auto p-3 sm:p-4 md:p-6">
             <div className="w-full space-y-4 sm:space-y-6">
               <div className="justify-between space-y-2">
-                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
+                <div className="bg-white/70 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-red-100 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
                   <div className="space-y-1">
-                    <h1 className="sm:text-4xl text-3xl pb-2 font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">
+                    <h1 className="sm:text-4xl text-3xl pb-2 font-bold bg-gradient-to-r from-[#dc143c] to-[#b91c1c] bg-clip-text text-transparent">
                       Reservation Management
                     </h1>
-                    <p className="text-sm sm:text-base text-gray-600 mt-1">Effortlessly oversee all table bookings in one place.</p>
+                    <p className="text-sm sm:text-base text-gray-600 mt-1">
+                      Effortlessly oversee all table bookings in one place.
+                    </p>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-lg p-4 max-w-auto mx-auto flex-1 bg-white/70 backdrop-blur-sm shadow-lg border border-orange-100 hover:shadow-xl transition-all duration-200">
+              <div className="rounded-lg p-4 max-w-auto mx-auto flex-1 bg-white/70 backdrop-blur-sm shadow-lg border border-red-100 hover:shadow-xl transition-all duration-200">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 md:mb-8">
                   <div className="flex items-center gap-2 sm:gap-4">
                     <h2 className="text-xl sm:text-2xl font-bold">{formatMonthYear(currentDate)}</h2>
@@ -521,7 +541,7 @@ export default function ReservationsAdmin() {
                     </Button>
                     <Button
                       onClick={() => setIsAddingReservation(true)}
-                      className="flex-1 sm:flex-none bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-semibold shadow-lg"
+                      className="flex-1 sm:flex-none bg-gradient-to-r from-[#dc143c] to-[#b91c1c] hover:from-[#b91c1c] hover:to-[#991b1b] text-white font-semibold shadow-lg"
                     >
                       <Plus className="w-4 h-4 mr-2" />
                       <span className="hidden sm:inline">Add Walk-in</span>
@@ -551,7 +571,9 @@ export default function ReservationsAdmin() {
                         <CardContent className="p-1 sm:p-2">
                           {date && (
                             <>
-                              <div className="text-xs sm:text-sm font-semibold mb-1 sm:mb-2 text-gray-700">{date.getDate()}</div>
+                              <div className="text-xs sm:text-sm font-semibold mb-1 sm:mb-2 text-gray-700">
+                                {date.getDate()}
+                              </div>
                               <div className="space-y-0.5 sm:space-y-1">
                                 {dayReservations.map((reservation) => {
                                   const isNew = isNewReservation(reservation.created_at, reservation.id)
@@ -564,16 +586,20 @@ export default function ReservationsAdmin() {
                                         markAsViewed(reservation.id)
                                       }}
                                       className={`w-full text-left px-1 sm:px-2 py-1 rounded text-[10px] sm:text-xs transition-colors font-medium relative group
-                                        ${isNew 
-                                          ? 'bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-md' 
-                                          : isWalkIn
-                                          ? 'bg-gradient-to-r from-purple-100 to-pink-100 hover:from-purple-200 hover:to-pink-200 text-purple-800 border border-purple-300'
-                                          : 'bg-green-100 hover:bg-green-200 text-green-800'}`}
+                                        ${
+                                          isNew
+                                            ? "bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-md"
+                                            : isWalkIn
+                                              ? "bg-gradient-to-r from-purple-100 to-pink-100 hover:from-purple-200 hover:to-pink-200 text-purple-800 border border-purple-300"
+                                              : "bg-green-100 hover:bg-green-200 text-green-800"
+                                        }`}
                                     >
                                       <div className="flex items-center justify-between gap-1">
                                         <span className="truncate flex items-center gap-1">
                                           {isWalkIn && <Users className="w-3 h-3 inline" />}
-                                          <span className="hidden sm:inline">{reservation.time.substring(0, 5)} - </span>
+                                          <span className="hidden sm:inline">
+                                            {reservation.time.substring(0, 5)} -{" "}
+                                          </span>
                                           {reservation.name}
                                         </span>
                                         {isNew && (
@@ -597,8 +623,8 @@ export default function ReservationsAdmin() {
                 {/* Reservation Details Dialog */}
                 <Dialog open={!!selectedReservation} onOpenChange={() => setSelectedReservation(null)}>
                   {selectedReservation && (
-                    <DialogContent className="gap-0 sm:max-w-[750px] max-h-[90vh] overflow-y-auto bg-gradient-to-br from-orange-50 to-red-50">
-                      <DialogHeader className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-4 -m-6 mb-4 rounded-t-lg">
+                    <DialogContent className="gap-0 sm:max-w-[750px] max-h-[90vh] overflow-y-auto bg-gradient-to-br from-red-50 to-rose-50">
+                      <DialogHeader className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white p-4 -m-6 mb-4 rounded-t-lg">
                         <DialogTitle className="text-xl font-bold flex items-center gap-2">
                           <span>Reservation Details</span>
                           {selectedReservation.is_walkin && (
@@ -608,34 +634,44 @@ export default function ReservationsAdmin() {
                             </Badge>
                           )}
                         </DialogTitle>
-                        <DialogDescription className="text-orange-100">Complete information for this reservation</DialogDescription>
+                        <DialogDescription className="text-rose-100">
+                          Complete information for this reservation
+                        </DialogDescription>
                       </DialogHeader>
                       <div className="space-y-6">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <div className="space-y-3 bg-white/60 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-orange-100">
+                          <div className="space-y-3 bg-white/60 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-red-100">
                             <div>
                               <Label className="text-xs sm:text-sm font-semibold text-gray-600">Name</Label>
-                              <p className="text-base sm:text-lg font-medium text-gray-800">{selectedReservation.name}</p>
+                              <p className="text-base sm:text-lg font-medium text-gray-800">
+                                {selectedReservation.name}
+                              </p>
                             </div>
                             <div>
                               <Label className="text-xs sm:text-sm font-semibold text-gray-600">Email</Label>
-                              <p className="text-sm sm:text-base text-gray-700 break-all">{selectedReservation.email || 'N/A'}</p>
+                              <p className="text-sm sm:text-base text-gray-700 break-all">
+                                {selectedReservation.email || "N/A"}
+                              </p>
                             </div>
                             <div>
                               <Label className="text-xs sm:text-sm font-semibold text-gray-600">Phone</Label>
-                              <p className="text-sm sm:text-base text-gray-700">{selectedReservation.phone || 'N/A'}</p>
+                              <p className="text-sm sm:text-base text-gray-700">{selectedReservation.phone || "N/A"}</p>
                             </div>
                           </div>
 
-                          <div className="space-y-3 bg-white/60 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-orange-100">
+                          <div className="space-y-3 bg-white/60 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-red-100">
                             <div className="grid grid-cols-2 gap-3 sm:gap-4">
                               <div>
                                 <Label className="text-xs sm:text-sm font-semibold text-gray-600">Date</Label>
-                                <p className="text-sm sm:text-base text-gray-800">{formatDate(selectedReservation.date)}</p>
+                                <p className="text-sm sm:text-base text-gray-800">
+                                  {formatDate(selectedReservation.date)}
+                                </p>
                               </div>
                               <div>
                                 <Label className="text-xs sm:text-sm font-semibold text-gray-600">Time</Label>
-                                <p className="text-sm sm:text-base text-gray-800">{formatTime(selectedReservation.time)}</p>
+                                <p className="text-sm sm:text-base text-gray-800">
+                                  {formatTime(selectedReservation.time)}
+                                </p>
                               </div>
                             </div>
                             <div>
@@ -652,9 +688,13 @@ export default function ReservationsAdmin() {
                         </div>
 
                         {selectedReservation.special_requests && (
-                          <div className="bg-white/60 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-orange-100">
-                            <Label className="text-xs sm:text-sm font-semibold text-gray-600 block mb-2">Special Requests</Label>
-                            <p className="text-sm sm:text-base text-gray-700 whitespace-pre-wrap">{selectedReservation.special_requests}</p>
+                          <div className="bg-white/60 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-red-100">
+                            <Label className="text-xs sm:text-sm font-semibold text-gray-600 block mb-2">
+                              Special Requests
+                            </Label>
+                            <p className="text-sm sm:text-base text-gray-700 whitespace-pre-wrap">
+                              {selectedReservation.special_requests}
+                            </p>
                           </div>
                         )}
 
@@ -681,7 +721,7 @@ export default function ReservationsAdmin() {
                               onClick={openDeclineDialog}
                               disabled={sendingEmail}
                               variant="outline"
-                              className="flex-1 border-red-300 text-red-600 hover:bg-red-50"
+                              className="flex-1 border-red-300 text-red-600 hover:bg-red-50 bg-transparent"
                             >
                               <ThumbsDown className="w-4 h-4 mr-2" />
                               Decline & Email
@@ -712,13 +752,13 @@ export default function ReservationsAdmin() {
 
                 {/* Decline Reservation Dialog */}
                 <Dialog open={declineDialogOpen} onOpenChange={setDeclineDialogOpen}>
-                  <DialogContent className="sm:max-w-[500px] bg-gradient-to-br from-orange-50 to-red-50">
+                  <DialogContent className="sm:max-w-[500px] bg-gradient-to-br from-red-50 to-rose-50">
                     <DialogHeader className="bg-gradient-to-r from-red-500 to-red-600 text-white p-4 -m-6 mb-4 rounded-t-lg">
                       <DialogTitle className="text-xl font-bold flex items-center gap-2">
                         <ThumbsDown className="w-5 h-5" />
                         Decline Reservation
                       </DialogTitle>
-                      <DialogDescription className="text-red-100">
+                      <DialogDescription className="text-rose-100">
                         Provide a reason for declining this reservation
                       </DialogDescription>
                     </DialogHeader>
@@ -732,7 +772,7 @@ export default function ReservationsAdmin() {
                           placeholder="e.g., Fully booked, Kitchen closed for maintenance, etc."
                           value={declineReason}
                           onChange={(e) => setDeclineReason(e.target.value)}
-                          className="mt-2 border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                          className="mt-2 border-red-200 focus:border-red-400 focus:ring-red-400"
                           rows={4}
                         />
                         <p className="text-xs text-gray-500 mt-2">
@@ -775,18 +815,20 @@ export default function ReservationsAdmin() {
 
                 {/* Create Reservation Dialog */}
                 <Dialog open={isAddingReservation} onOpenChange={setIsAddingReservation}>
-                  <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto bg-gradient-to-br from-orange-50 to-red-50">
-                    <DialogHeader className="bg-gradient-to-r from-orange-500 to-red-500 text-white p-6 -m-6 mb-4 rounded-t-lg">
+                  <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto bg-gradient-to-br from-red-50 to-rose-50">
+                    <DialogHeader className="bg-gradient-to-r from-[#dc143c] to-[#b91c1c] text-white p-6 -m-6 mb-4 rounded-t-lg">
                       <DialogTitle className="text-xl font-bold flex items-center gap-2">
                         <Users className="w-5 h-5" />
                         Add Walk-in Customer
                       </DialogTitle>
-                      <DialogDescription className="text-orange-100">Record details for walk-in customers.</DialogDescription>
+                      <DialogDescription className="text-rose-100">
+                        Record details for walk-in customers.
+                      </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-3 sm:space-y-4">
                       <div className="flex items-center space-x-2 bg-purple-50 border border-purple-200 rounded-lg p-3">
-                        <Checkbox 
-                          id="is_walkin" 
+                        <Checkbox
+                          id="is_walkin"
                           checked={formData.is_walkin}
                           onCheckedChange={(checked) => setFormData({ ...formData, is_walkin: checked as boolean })}
                         />
@@ -807,7 +849,7 @@ export default function ReservationsAdmin() {
                           placeholder="Customer Name"
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          className="mt-1 border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                          className="mt-1 border-red-200 focus:border-red-400 focus:ring-red-400"
                         />
                       </div>
                       <div>
@@ -819,7 +861,7 @@ export default function ReservationsAdmin() {
                           placeholder="Email"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="mt-1 border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                          className="mt-1 border-red-200 focus:border-red-400 focus:ring-red-400"
                         />
                       </div>
                       <div>
@@ -830,7 +872,7 @@ export default function ReservationsAdmin() {
                           placeholder="Phone"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="mt-1 border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                          className="mt-1 border-red-200 focus:border-red-400 focus:ring-red-400"
                         />
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -842,7 +884,7 @@ export default function ReservationsAdmin() {
                             type="date"
                             value={formData.date}
                             onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                            className="mt-1 border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                            className="mt-1 border-red-200 focus:border-red-400 focus:ring-red-400"
                           />
                         </div>
                         <div>
@@ -853,7 +895,7 @@ export default function ReservationsAdmin() {
                             type="time"
                             value={formData.time}
                             onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-                            className="mt-1 border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                            className="mt-1 border-red-200 focus:border-red-400 focus:ring-red-400"
                           />
                         </div>
                       </div>
@@ -867,8 +909,8 @@ export default function ReservationsAdmin() {
                           min="1"
                           max="20"
                           value={formData.guests}
-                          onChange={(e) => setFormData({ ...formData, guests: parseInt(e.target.value) || 1 })}
-                          className="mt-1 border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                          onChange={(e) => setFormData({ ...formData, guests: Number.parseInt(e.target.value) || 1 })}
+                          className="mt-1 border-red-200 focus:border-red-400 focus:ring-red-400"
                         />
                       </div>
                       <div>
@@ -879,7 +921,7 @@ export default function ReservationsAdmin() {
                           placeholder="Any special requests or notes..."
                           value={formData.special_requests}
                           onChange={(e) => setFormData({ ...formData, special_requests: e.target.value })}
-                          className="mt-1 border-orange-200 focus:border-orange-400 focus:ring-orange-400"
+                          className="mt-1 border-red-200 focus:border-red-400 focus:ring-red-400"
                           rows={3}
                         />
                       </div>
@@ -887,8 +929,11 @@ export default function ReservationsAdmin() {
                         <Label htmlFor="status" className="text-gray-700 font-medium">
                           Status
                         </Label>
-                        <Select value={formData.status} onValueChange={(value: ReservationStatus) => setFormData({ ...formData, status: value })}>
-                          <SelectTrigger className="mt-1 border-orange-200 focus:border-orange-400 focus:ring-orange-400">
+                        <Select
+                          value={formData.status}
+                          onValueChange={(value: ReservationStatus) => setFormData({ ...formData, status: value })}
+                        >
+                          <SelectTrigger className="mt-1 border-red-200 focus:border-red-400 focus:ring-red-400">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -916,13 +961,13 @@ export default function ReservationsAdmin() {
                               is_walkin: true,
                             })
                           }}
-                          className="flex-1 sm:flex-none border-orange-300 text-orange-600 hover:bg-orange-50"
+                          className="flex-1 sm:flex-none border-red-300 text-red-600 hover:bg-red-50"
                         >
                           Cancel
                         </Button>
                         <Button
                           onClick={handleCreateReservation}
-                          className="flex-1 sm:flex-none bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-semibold shadow-lg"
+                          className="flex-1 sm:flex-none bg-gradient-to-r from-[#dc143c] to-[#b91c1c] hover:from-[#b91c1c] hover:to-[#991b1b] text-white font-semibold shadow-lg"
                         >
                           {formData.is_walkin ? "Add Walk-in" : "Create Reservation"}
                         </Button>
@@ -936,7 +981,9 @@ export default function ReservationsAdmin() {
                   <DialogContent className="max-w-[95vw] sm:max-w-md">
                     <DialogHeader>
                       <DialogTitle>Delete Reservation</DialogTitle>
-                      <DialogDescription>Are you sure you want to delete this reservation? This action cannot be undone.</DialogDescription>
+                      <DialogDescription>
+                        Are you sure you want to delete this reservation? This action cannot be undone.
+                      </DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="flex-col sm:flex-row gap-2">
                       <Button
@@ -949,9 +996,9 @@ export default function ReservationsAdmin() {
                       >
                         Cancel
                       </Button>
-                      <Button 
-                        variant="destructive" 
-                        onClick={() => reservationToDelete && handleDelete(reservationToDelete)} 
+                      <Button
+                        variant="destructive"
+                        onClick={() => reservationToDelete && handleDelete(reservationToDelete)}
                         className="w-full sm:w-auto"
                       >
                         Delete

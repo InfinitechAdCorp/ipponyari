@@ -141,7 +141,7 @@ export default function ReservationsPage() {
             <CheckCircle className="w-14 h-14 text-white" />
           </div>
           <h2 className="text-4xl font-black text-gray-900 mb-3">Reservation Confirmed!</h2>
-          <p className="text-xl text-gray-600 mb-2">We're excited to see you at Izakaya Tori Ichizu</p>
+          <p className="text-xl text-gray-600 mb-2">We're excited to see you at Ipponyari Japanese Restaurant</p>
           <p className="text-gray-500 mb-6">Check your email for confirmation details</p>
 
           {user && (
@@ -185,7 +185,7 @@ export default function ReservationsPage() {
               Reserve Your Spot
             </span>
           </h1>
-          <p className="text-lg text-gray-600">Join us at Izakaya Tori Ichizu for an unforgettable dining experience</p>
+          <p className="text-lg text-gray-600">Join us at Ipponyari Japanese Restaurant for an unforgettable dining experience</p>
 
           {user && (
             <div className="mt-4 inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-md">

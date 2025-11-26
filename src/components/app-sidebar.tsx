@@ -26,61 +26,53 @@ const items = [
     title: "Dashboard",
     url: "/admin/dashboard",
     icon: Home,
-    color: "text-orange-600",
-    bgColor: "hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50",
+    color: "text-crimson-600",
+    bgColor: "hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50",
   },
   {
     title: "Notifications",
     icon: Bell,
-    color: "text-orange-600",
-    bgColor: "hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50",
+    color: "text-crimson-600",
+    bgColor: "hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50",
     isNotificationButton: true,
   },
   {
     title: "Products",
     url: "/admin/product",
     icon: Package,
-    color: "text-red-600",
-    bgColor: "hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50",
+    color: "text-red-700",
+    bgColor: "hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50",
     countKey: "products",
   },
-  // {
-  //   title: "Orders",
-  //   url: "/admin/order",
-  //   icon: ShoppingCart,
-  //   color: "text-orange-600",
-  //   bgColor: "hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50",
-  //   countKey: "orders",
-  // },
   {
     title: "Reservations",
     url: "/admin/reservations",
     icon: Calendar,
-    color: "text-orange-600",
-    bgColor: "hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50",
+    color: "text-crimson-600",
+    bgColor: "hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50",
     countKey: "reservations",
   },
   {
     title: "Event Booking",
     url: "/admin/events",
     icon: ChefHat,
-    color: "text-orange-600",
-    bgColor: "hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50",
+    color: "text-crimson-600",
+    bgColor: "hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50",
     countKey: "events",
   },
   {
     title: "Users",
     url: "/admin/users",
     icon: Users,
-    color: "text-red-600",
-    bgColor: "hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50",
+    color: "text-red-700",
+    bgColor: "hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50",
     countKey: "users",
   },
   {
     title: "Content Management",
     icon: Megaphone,
-    color: "text-orange-600",
-    bgColor: "hover:bg-gradient-to-r hover:from-orange-50 hover:to-red-50",
+    color: "text-crimson-600",
+    bgColor: "hover:bg-gradient-to-r hover:from-red-50 hover:to-rose-50",
     items: [
       {
         title: "Announcements",
@@ -195,7 +187,6 @@ export function AppSidebar() {
       const newCounts: Record<string, number> = {}
       const newNotifications: Notification[] = []
 
-      // Process reservations
       if (reservationsRes.data && Array.isArray(reservationsRes.data)) {
         const lastViewedTime = lastViewed["/admin/reservations"] 
           ? new Date(lastViewed["/admin/reservations"]).getTime() 
@@ -209,7 +200,6 @@ export function AppSidebar() {
         newCounts.reservations = newReservations.length
         
         newReservations.forEach((r: any) => {
-          // Format the date properly to avoid invalid date errors
           let reservationDateStr = "Unknown date"
           try {
             if (r.date) {
@@ -228,14 +218,12 @@ export function AppSidebar() {
             message: `${r.name} - Table for ${r.guests || 0} on ${reservationDateStr}`,
             url: "/admin/reservations",
             icon: Calendar,
-            color: "text-orange-600",
+            color: "text-crimson-600",
             timestamp: r.created_at,
           })
         })
       }
 
-
-      // Sort notifications by timestamp (newest first)
       newNotifications.sort((a, b) => 
         new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
       )
@@ -330,7 +318,7 @@ export function AppSidebar() {
     if (!count || count === 0) return null
     
     return (
-      <span className="ml-auto flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white animate-pulse">
+      <span className="ml-auto flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-crimson-600 text-[10px] font-bold text-white animate-pulse">
         {count > 9 ? "9+" : count}
       </span>
     )
@@ -340,7 +328,6 @@ export function AppSidebar() {
     try {
       const date = new Date(timestamp)
       
-      // Check if date is valid
       if (isNaN(date.getTime())) {
         return "Recently"
       }
@@ -368,14 +355,14 @@ export function AppSidebar() {
   }
 
   return (
-    <Sidebar className="border-r border-orange-100">
-      <SidebarContent className="bg-gradient-to-b from-orange-50 via-red-50 to-orange-50">
+    <Sidebar className="border-r border-red-200">
+      <SidebarContent className="bg-gradient-to-b from-red-50 via-rose-50 to-red-50">
         <SidebarGroup>
           {isMobile && (
             <div className="absolute top-3 right-3 z-50">
               <button
                 onClick={handleCloseSidebar}
-                className="p-2 hover:bg-orange-200 rounded-lg transition-colors active:bg-orange-300"
+                className="p-2 hover:bg-red-200 rounded-lg transition-colors active:bg-red-300"
                 aria-label="Close sidebar"
                 type="button"
               >
@@ -384,11 +371,11 @@ export function AppSidebar() {
             </div>
           )}
 
-          <div className="px-4 py-4 bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-lg mx-3 mb-4 shadow-lg">
+          <div className="px-4 py-4 bg-gradient-to-r from-red-700 to-rose-800 text-white rounded-lg mx-3 mb-4 shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-white font-bold text-lg">Izakaya Admin</h2>
-                <p className="text-orange-100 text-xs">Management Portal</p>
+                <h2 className="text-white font-bold text-lg">Ipponyari Admin</h2>
+                <p className="text-red-100 text-xs">Management Portal</p>
               </div>
             </div>
           </div>
@@ -397,7 +384,7 @@ export function AppSidebar() {
             <div className="px-3 mb-4">
               <Button
                 onClick={handleInstallApp}
-                className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-orange-600 to-orange-700 text-white hover:from-orange-700 hover:to-orange-800 py-2 rounded-lg transition-all duration-300 text-sm font-semibold shadow-md hover:shadow-lg"
+                className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-red-700 to-crimson-800 text-white hover:from-crimson-800 hover:to-red-900 py-2 rounded-lg transition-all duration-300 text-sm font-semibold shadow-md hover:shadow-lg"
               >
                 <Download className="h-4 w-4" />
                 <span>Install App</span>
@@ -427,10 +414,10 @@ export function AppSidebar() {
                               <SidebarMenuSubButton
                                 asChild
                                 isActive={pathname === subItem.url}
-                                className="hover:bg-orange-100 rounded-md transition-colors"
+                                className="hover:bg-red-100 rounded-md transition-colors"
                               >
                                 <Link href={subItem.url} className="flex items-center gap-2" onClick={handleLinkClick}>
-                                  <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                                  <div className="w-2 h-2 bg-crimson-600 rounded-full"></div>
                                   <span className="flex-1">{subItem.title}</span>
                                   {subItem.countKey && renderBadge(counts[subItem.countKey])}
                                 </Link>
@@ -445,13 +432,13 @@ export function AppSidebar() {
                       <CollapsibleTrigger asChild>
                         <SidebarMenuButton
                           className={`${item.bgColor} transition-all duration-200 rounded-lg mx-1 group hover:shadow-sm ${
-                            showNotifications ? "bg-gradient-to-r from-orange-100 to-red-100" : ""
+                            showNotifications ? "bg-gradient-to-r from-red-100 to-rose-100" : ""
                           }`}
                         >
                           <item.icon className={`h-5 w-5 ${item.color} group-hover:scale-110 transition-transform`} />
                           <span className="font-medium">{item.title}</span>
                           {totalNotifications > 0 && (
-                            <span className="ml-auto flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white animate-pulse">
+                            <span className="ml-auto flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-crimson-600 text-[10px] font-bold text-white animate-pulse">
                               {totalNotifications > 9 ? "9+" : totalNotifications}
                             </span>
                           )}
@@ -461,7 +448,7 @@ export function AppSidebar() {
                       <CollapsibleContent>
                         <SidebarMenuSub className="ml-6 mt-1">
                           {notifications.length === 0 ? (
-                            <div className="py-4 px-3 text-center text-xs text-gray-500 bg-orange-50/50 rounded-md">
+                            <div className="py-4 px-3 text-center text-xs text-gray-500 bg-red-50/50 rounded-md">
                               <Bell className="h-6 w-6 mx-auto mb-2 text-gray-400" />
                               <p>No new notifications</p>
                             </div>
@@ -473,7 +460,7 @@ export function AppSidebar() {
                                   <SidebarMenuSubItem key={notification.id}>
                                     <SidebarMenuSubButton
                                       onClick={() => handleNotificationClick(notification.url)}
-                                      className="hover:bg-orange-100 rounded-md transition-colors cursor-pointer h-auto py-2"
+                                      className="hover:bg-red-100 rounded-md transition-colors cursor-pointer h-auto py-2"
                                     >
                                       <div className="flex items-start gap-2 w-full">
                                         <div className={`mt-0.5 flex-shrink-0 ${notification.color}`}>
@@ -506,7 +493,7 @@ export function AppSidebar() {
                       isActive={pathname === item.url}
                       className={`${item.bgColor} transition-all duration-200 rounded-lg mx-1 group hover:shadow-sm ${
                         pathname === item.url
-                          ? "bg-gradient-to-r from-orange-100 to-red-100 border-l-4 border-orange-600"
+                          ? "bg-gradient-to-r from-red-100 to-rose-100 border-l-4 border-crimson-700"
                           : ""
                       }`}
                     >
@@ -515,7 +502,7 @@ export function AppSidebar() {
                         <span className="font-medium flex-1">{item.title}</span>
                         {item.countKey && renderBadge(counts[item.countKey])}
                         {pathname === item.url && !counts[item.countKey || ""] && (
-                          <TrendingUp className="ml-auto h-4 w-4 text-orange-600" />
+                          <TrendingUp className="ml-auto h-4 w-4 text-crimson-600" />
                         )}
                       </Link>
                     </SidebarMenuButton>
@@ -527,13 +514,13 @@ export function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="p-3 bg-gradient-to-r from-orange-50 to-red-50 border-t border-orange-200">
+      <SidebarFooter className="p-3 bg-gradient-to-r from-red-50 to-rose-50 border-t border-red-200">
         <Button
           variant="ghost"
-          className="w-full justify-start hover:bg-gradient-to-r hover:from-orange-100 hover:to-red-100 transition-all duration-300 rounded-lg group"
+          className="w-full justify-start hover:bg-gradient-to-r hover:from-red-100 hover:to-rose-100 transition-all duration-300 rounded-lg group"
           onClick={handleLogout}
         >
-          <LogOut className="h-4 w-4 mr-2 text-red-500 group-hover:scale-110 transition-transform" />
+          <LogOut className="h-4 w-4 mr-2 text-crimson-700 group-hover:scale-110 transition-transform" />
           <span className="font-medium">Logout</span>
         </Button>
       </SidebarFooter>

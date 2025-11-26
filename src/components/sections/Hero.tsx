@@ -172,7 +172,7 @@ export default function HeroSection() {
                 {/* <div className="mb-4 lg:mb-8 flex justify-center lg:justify-start">
                   <Image
                     src="/logo.png"
-                    alt="Izakaya Tori Ichizu Logo"
+                    alt="Ipponyari Japanese Restaurant Logo"
                     width={200}
                     height={140}
                     className="drop-shadow-2xl lg:w-[280px] lg:h-auto"

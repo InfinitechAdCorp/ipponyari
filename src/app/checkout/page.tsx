@@ -508,7 +508,7 @@ const Checkout = () => {
                             <p className="text-gray-600 text-sm">Scan QR code with your payment app</p>
                             <p className="text-gray-700 font-mono text-sm">
                               {checkoutInfo.paymentMethod === "gcash" && "GCash: +63 917 123 4567"}
-                              {checkoutInfo.paymentMethod === "paypal" && "PayPal: japaneseizakaya@restaurant.com"}
+                              {checkoutInfo.paymentMethod === "paypal" && "PayPal: japaneseIpponyari@restaurant.com"}
                               {checkoutInfo.paymentMethod === "bpi" && "Account: 1234-5678-90"}
                               {checkoutInfo.paymentMethod === "maya" && "Maya: +63 917 987 6543"}
                             </p>
